@@ -30,6 +30,16 @@ export function createProgram(gl: WebGL2RenderingContext, vs: string, fs: string
   return { program, uniform };
 }
 
+/**
+ * Browsers only keep a few contexts at once and take away the oldest, so give one back as soon
+ * as its canvas has left the page. A canvas that is still there may be used again.
+ */
+export function releaseContext(gl: WebGL2RenderingContext) {
+  window.setTimeout(() => {
+    if (!(gl.canvas as HTMLCanvasElement).isConnected) gl.getExtension('WEBGL_lose_context')?.loseContext();
+  });
+}
+
 /** Creates vertex arrays and remembers their buffers, so that all can be freed at once. */
 export function createGeometry(gl: WebGL2RenderingContext) {
   const buffers: WebGLBuffer[] = [];

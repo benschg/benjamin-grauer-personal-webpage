@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { Box, Button, Typography, Slide, Link as MuiLink } from '@mui/material';
 import Link from 'next/link';
+import { space } from '@/theme/space';
 
 const CONSENT_KEY = 'cookie-consent-acknowledged';
 
@@ -33,9 +34,8 @@ export default function CookieConsentBanner() {
           left: 0,
           right: 0,
           zIndex: 9999,
-          backgroundColor: 'rgba(52, 58, 64, 0.98)',
-          backdropFilter: 'blur(10px)',
-          borderTop: '1px solid rgba(137, 102, 93, 0.3)',
+          backgroundColor: space.hull,
+          borderTop: `1px solid ${space.line}`,
           px: { xs: 2, sm: 4 },
           py: 2,
         }}
@@ -54,7 +54,6 @@ export default function CookieConsentBanner() {
           <Typography
             variant="body2"
             sx={{
-              color: 'rgba(255, 255, 255, 0.9)',
               flex: 1,
             }}
           >
@@ -80,10 +79,6 @@ export default function CookieConsentBanner() {
             sx={{
               minWidth: { xs: '100%', sm: 'auto' },
               px: 4,
-              backgroundColor: 'primary.main',
-              '&:hover': {
-                backgroundColor: 'primary.dark',
-              },
             }}
           >
             Got it

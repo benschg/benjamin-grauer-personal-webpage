@@ -98,7 +98,7 @@ const CVVersionSelector = ({ onManageVersions }: CVVersionSelectorProps) => {
         },
       }}
       sx={{
-        color: '#89665d',
+        color: 'primary.main',
         fontWeight: 500,
         fontSize: '0.9rem',
         minWidth: 0,
@@ -110,7 +110,7 @@ const CVVersionSelector = ({ onManageVersions }: CVVersionSelectorProps) => {
           textOverflow: 'ellipsis',
           whiteSpace: 'nowrap',
         },
-        '.MuiSvgIcon-root': { color: '#89665d' },
+        '.MuiSvgIcon-root': { color: 'primary.main' },
       }}
     >
       {/* Search bar - not a selectable item */}

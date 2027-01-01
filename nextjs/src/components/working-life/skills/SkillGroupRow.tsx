@@ -2,8 +2,8 @@
 
 import { Fragment, useState } from 'react';
 import { Box, Typography } from '@mui/material';
-import { space } from '../../home/colors';
-import { plainButton } from '../styles';
+import { space } from '@/theme/space';
+import { plainButton } from '../../common/styles';
 import type { SkillGroup } from './skillGroups';
 
 export const FavoriteMark = () => (

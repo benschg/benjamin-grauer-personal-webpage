@@ -2,12 +2,10 @@
 
 import Image from 'next/image';
 import { Box, Typography } from '@mui/material';
-import { SectionTitle } from '@/components/common';
+import { EnergyLink, SectionTitle } from '@/components/common';
 import { personalHighlights } from '@/data/interestsData';
-import { space } from '../home/colors';
-import { EnergyLink } from './EnergyLink';
+import { chamfer, space } from '@/theme/space';
 import { personalLifeReferenceSectionContent } from './content';
-import { chamfer } from './styles';
 
 /** In the order of the highlights. */
 const photos = [

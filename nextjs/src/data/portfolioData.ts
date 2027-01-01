@@ -28,6 +28,10 @@ export interface Project {
   };
   images?: {
     thumbnail: string;
+    /** The picture has no background of its own. */
+    cutout?: boolean;
+    /** Crops only the bottom, for screenshots whose header should stay. */
+    fromTop?: boolean;
     gallery?: string[];
   };
   highlights?: string[];
@@ -59,6 +63,7 @@ export const portfolioProjects: Project[] = [
     status: 'Completed',
     images: {
       thumbnail: '/portfolio/projects/virtamed-simulator.webp',
+      cutout: true,
       gallery: [],
     },
     highlights: [
@@ -92,6 +97,7 @@ export const portfolioProjects: Project[] = [
     status: 'Completed',
     images: {
       thumbnail: '/portfolio/projects/verity-cloud.png',
+      cutout: true,
       gallery: [],
     },
     highlights: [
@@ -305,6 +311,7 @@ export const portfolioProjects: Project[] = [
     status: 'Completed',
     images: {
       thumbnail: '/portfolio/projects/glyphic.png',
+      fromTop: true,
       gallery: [],
     },
     links: {
@@ -343,6 +350,7 @@ export const portfolioProjects: Project[] = [
     status: 'Completed',
     images: {
       thumbnail: '/portfolio/projects/binary-watchface.png',
+      cutout: true,
       gallery: [],
     },
     links: {
@@ -380,6 +388,7 @@ export const portfolioProjects: Project[] = [
     status: 'Completed',
     images: {
       thumbnail: '/portfolio/projects/avec-plaisir.png',
+      fromTop: true,
       gallery: [],
     },
     links: {

@@ -42,7 +42,7 @@ frontend/
 
 ## 🎨 Design Features
 
-- **Custom MUI Theme**: Dark aesthetic with brown accent color (#89665d)
+- **Custom MUI Theme**: Dark space aesthetic with orange accent color (#ff8a4c)
 - **Typography**: Orbitron for headings, Quicksand for body text
 - **Responsive Grid**: Modern MUI Grid v2 with responsive breakpoints
 - **Interactive Elements**: Hover effects, smooth transitions

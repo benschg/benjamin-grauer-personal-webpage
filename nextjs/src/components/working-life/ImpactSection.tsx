@@ -3,10 +3,10 @@
 import { useState } from 'react';
 import { Box, Typography } from '@mui/material';
 import { SectionTitle } from '@/components/common';
-import { space } from '../home/colors';
+import { space } from '@/theme/space';
 import { impactSectionContent } from './content';
 import CubeField from './impact/CubeField';
-import { plainButton } from './styles';
+import { plainButton } from '../common/styles';
 
 const { title, description, highlightsTitle, counts } = impactSectionContent;
 

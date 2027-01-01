@@ -1,5 +1,5 @@
 import { Box, Typography } from '@mui/material';
-import { space } from '../../home/colors';
+import { space } from '@/theme/space';
 import type { TimelineEvent } from '../content';
 
 /** Everything about an event that is only shown on demand. */

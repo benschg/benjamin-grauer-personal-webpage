@@ -2,10 +2,10 @@
 
 import { Box, Container, Typography } from '@mui/material';
 import { Download } from '@mui/icons-material';
-import { space } from '../home/colors';
-import { EnergyLink } from './EnergyLink';
+import { EnergyLink } from '@/components/common';
+import { space } from '@/theme/space';
 import { documents, documentsSectionContent } from './content';
-import { visuallyHidden } from './styles';
+import { visuallyHidden } from '../common/styles';
 
 /** The shelf below the hero: what recruiters come for, without having to look for it. */
 const DocumentsSection = ({ id = 'documents' }: { id?: string }) => {

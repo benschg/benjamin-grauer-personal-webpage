@@ -5,6 +5,7 @@ import {
   createGeometry,
   createProgram,
   createRandom,
+  releaseContext,
   type Program,
 } from '../webgl/helpers';
 import { createSprings } from '../webgl/springs';
@@ -475,6 +476,7 @@ export function createGateScene(
       geometry.destroy();
       post.destroy();
       gl.deleteTexture(reel);
+      releaseContext(gl);
     },
   };
 }

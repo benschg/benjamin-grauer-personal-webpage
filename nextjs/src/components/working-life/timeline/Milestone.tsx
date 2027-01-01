@@ -3,9 +3,9 @@
 import { useState } from 'react';
 import { Box, Collapse, Typography } from '@mui/material';
 import { ExpandMore } from '@mui/icons-material';
-import { space } from '../../home/colors';
+import { space } from '@/theme/space';
 import type { TimelineEvent } from '../content';
-import { plainButton } from '../styles';
+import { plainButton } from '../../common/styles';
 import EventDetails from './EventDetails';
 
 /** A small step of the career: one line that opens up. */

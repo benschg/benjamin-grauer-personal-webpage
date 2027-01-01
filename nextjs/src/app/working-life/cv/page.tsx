@@ -185,7 +185,6 @@ const CVPageContent = () => {
     <Box
       sx={{
         minHeight: '100vh',
-        bgcolor: '#1a1d20',
         margin: 0,
         padding: 0,
         width: '100%',
@@ -290,13 +289,12 @@ const CVLoadingFallback = () => (
   <Box
     sx={{
       minHeight: '100vh',
-      bgcolor: '#1a1d20',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
     }}
   >
-    <CircularProgress sx={{ color: '#89665d' }} />
+    <CircularProgress />
   </Box>
 );
 

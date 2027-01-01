@@ -121,7 +121,7 @@ const EnergyFace = ({ children: label, ref, quiet = false }: EnergyFaceProps) =>
           inset: 0,
           overflow: 'hidden',
           clipPath: SHAPE,
-          backgroundColor: quiet ? 'transparent' : 'primary.main',
+          backgroundColor: quiet ? 'transparent' : space.clay,
         }}
       >
         {/* Wider than the button, so that its slanted, white-hot front starts and ends outside. */}

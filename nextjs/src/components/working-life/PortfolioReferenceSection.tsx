@@ -2,12 +2,10 @@
 
 import { getImageProps } from 'next/image';
 import { Box, Typography } from '@mui/material';
-import { SectionTitle } from '@/components/common';
+import { EnergyLink, SectionTitle } from '@/components/common';
 import CubePicture from '../home/cubes/CubePicture';
-import { space } from '../home/colors';
-import { EnergyLink } from './EnergyLink';
+import { chamfer, space } from '@/theme/space';
 import { portfolioReferenceSectionContent } from './content';
-import { chamfer } from './styles';
 
 // The original is a large PNG. This asks for twice the width, which fills the frame.
 const { props: picture } = getImageProps({

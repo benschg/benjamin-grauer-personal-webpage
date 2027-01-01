@@ -51,7 +51,7 @@ function paintText(text: HTMLElement, left: number, top: number, width: number, 
  * Large lettering that is put together from cubes and gives way to the cursor, like the
  * pictures do. The real text stays in place underneath.
  */
-const CubeText = ({ lines }: { lines: string[] }) => {
+const CubeText = ({ lines, wrap = false }: { lines: string[]; wrap?: boolean }) => {
   const textRef = useRef<HTMLSpanElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wallRef = useRef<CubeWall | null>(null);
@@ -75,6 +75,8 @@ const CubeText = ({ lines }: { lines: string[] }) => {
     let size = '';
 
     const build = (present: boolean) => {
+      // Hidden, or already removed while React is still cleaning up.
+      if (!text.getClientRects().length) return;
       wallRef.current?.destroy();
       wallRef.current = null;
       if (reducedMotion.matches) return setMode('plain');
@@ -178,7 +180,8 @@ const CubeText = ({ lines }: { lines: string[] }) => {
         style={mode === 'waiting' ? undefined : { opacity: mode === 'plain' ? 1 : 0, animation: 'none' }}
         sx={{
           display: 'block',
-          whiteSpace: 'nowrap',
+          whiteSpace: wrap ? 'normal' : 'nowrap',
+          textWrap: wrap ? 'balance' : undefined,
           animation: `${reveal} 0.4s ease 2.5s both`,
           '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
         }}

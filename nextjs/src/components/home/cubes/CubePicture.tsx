@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { getImageProps } from 'next/image';
 import { Box } from '@mui/material';
 import { useMotionPaused } from '../motion';
 import { createCubeWall, type CubeWall } from './createCubeWall';
@@ -11,6 +12,12 @@ const GLITCH_PAUSE = { min: 7, max: 15 };
 interface CubePictureProps {
   src: string;
   alt: string;
+  /** How wide the picture is shown. With this, the browser gets to choose between optimized sizes. */
+  sizes?: string;
+  /** Fills the frame or shows the whole picture, like object-fit. */
+  fit?: 'cover' | 'contain';
+  /** What to keep in view when the picture is cropped, from the top left (0, 0) to the bottom right (1, 1). */
+  focus?: [x: number, y: number];
 }
 
 /**
@@ -18,7 +25,8 @@ interface CubePictureProps {
  * cursor and, independently, glitches now and then. The plain image is always there underneath, and stays
  * visible without JavaScript or WebGL and for visitors who prefer reduced motion.
  */
-const CubePicture = ({ src, alt }: CubePictureProps) => {
+const CubePicture = ({ src, alt, sizes, fit = 'cover', focus: [focusX, focusY] = [0.5, 0.5] }: CubePictureProps) => {
+  const optimized = sizes ? getImageProps({ src, alt, sizes, fill: true }).props : undefined;
   const frameRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -40,15 +48,17 @@ const CubePicture = ({ src, alt }: CubePictureProps) => {
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let stop = () => {};
+    let near = false;
 
     const start = async () => {
       stop();
-      if (reducedMotion.matches) return;
+      if (reducedMotion.matches || !near) return;
       const listeners = new AbortController();
       const { signal } = listeners;
       stop = () => listeners.abort();
 
       try {
+        image.loading = 'eager';
         await image.decode();
       } catch {
         return;
@@ -62,6 +72,8 @@ const CubePicture = ({ src, alt }: CubePictureProps) => {
         present,
         cell: 15,
         reach: 78,
+        fit,
+        focus: [focusX, focusY],
         order: (_, y) => y,
         from: [0, 20, 60],
         spread: [150, 130, 260],
@@ -118,23 +130,38 @@ const CubePicture = ({ src, alt }: CubePictureProps) => {
       });
     };
 
-    void start();
+    // Browsers only allow a few of these at once, so wait until the picture is about to be seen.
+    const approachObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        approachObserver.disconnect();
+        near = true;
+        void start();
+      },
+      { rootMargin: '100% 0px' }
+    );
+    approachObserver.observe(frame);
     const restart = () => void start();
     reducedMotion.addEventListener('change', restart);
     return () => {
+      approachObserver.disconnect();
       reducedMotion.removeEventListener('change', restart);
       stop();
     };
-  }, []);
+  }, [fit, focusX, focusY]);
 
   return (
     <Box ref={frameRef} sx={{ position: 'relative', height: '100%', overflow: 'hidden' }}>
       <Box
         component="img"
         ref={imageRef}
-        src={src}
+        loading="lazy"
+        sizes={optimized?.sizes}
+        srcSet={optimized?.srcSet}
+        src={optimized?.src ?? src}
         alt={alt}
-        sx={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover', opacity: live ? 0 : 1 }}
+        style={{ objectFit: fit, objectPosition: `${focusX * 100}% ${focusY * 100}%` }}
+        sx={{ display: 'block', width: '100%', height: '100%', opacity: live ? 0 : 1 }}
       />
       <Box
         component="canvas"

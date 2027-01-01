@@ -53,7 +53,7 @@ in vec2 vUv;
 in vec3 vNormal, vLocalNormal, vFace;
 in float vLoose, vHeat, vSeed;
 uniform sampler2D uPicture;
-uniform vec2 uCover, uSize;
+uniform vec2 uCover, uFocus, uSize;
 uniform float uGlitch, uTime, uCutout;
 uniform vec3 uInk;
 out vec4 outColor;
@@ -66,9 +66,9 @@ void main() {
   float torn = step(0.86, hash(band * 7.3 + beat)) * uGlitch;
   float tear = (hash(band + beat * 3.1) - 0.5) * 26.0 / uSize.x * torn;
 
-  // The same crop as object-fit: cover.
+  // The same crop as object-fit: cover with object-position.
   vec2 uv = vec2(vUv.x + tear, 1.0 - vUv.y);
-  uv = 0.5 + (uv - 0.5) * uCover;
+  uv = uFocus + (uv - uFocus) * uCover;
   float disturbed = clamp(max(vLoose, vHeat), 0.0, 1.0);
   vec2 split = vec2(0.03 * disturbed * (vSeed - 0.5) + 0.003 * uGlitch + 0.008 * torn, 0.0);
   vec3 color = vec3(texture(uPicture, uv + split).r, texture(uPicture, uv).g, texture(uPicture, uv - split).b);
@@ -78,12 +78,13 @@ void main() {
 
   // Letters: a cube is solid while it is on its way, and only its part of the letter remains
   // once it has arrived.
-  float alpha = 1.0;
+  vec2 inside = step(vec2(0.0), uv) * step(uv, vec2(1.0));
+  float alpha = texture(uPicture, uv).a * inside.x * inside.y;
   if (uCutout > 0.5) {
     color = uInk;
     alpha = mix(texture(uPicture, uv).a * front, 1.0, smoothstep(0.02, 0.2, disturbed));
-    if (alpha < 0.004) discard;
   }
+  if (alpha < 0.004) discard;
   float light = 0.30 + 0.75 * max(dot(n, normalize(vec3(-0.35, 0.5, 0.8))), 0.0);
   color *= mix(1.0, light, disturbed) * mix(0.35, 1.0, front);
 

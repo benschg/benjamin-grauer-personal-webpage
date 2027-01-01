@@ -5,10 +5,10 @@ import Image from 'next/image';
 import { Box, Collapse, Typography } from '@mui/material';
 import { ExpandMore } from '@mui/icons-material';
 import { keyframes } from '@mui/material/styles';
-import { space } from '../../home/colors';
+import { chamfer, space } from '@/theme/space';
 import type { TimelineEvent } from '../content';
 import type { Station } from '../content/stations';
-import { chamfer, plainButton } from '../styles';
+import { plainButton } from '../../common/styles';
 import EventDetails from './EventDetails';
 
 // Moved by scrolling: it comes in from the right, levels out and lifts off again.

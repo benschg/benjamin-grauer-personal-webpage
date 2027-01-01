@@ -210,18 +210,7 @@ const CVCustomizationDialog = ({ open, onClose, initialTab = 0 }: CVCustomizatio
         <Tabs
           value={tabValue}
           onChange={(_, v) => setTabValue(v)}
-          sx={{
-            flexShrink: 0,
-            '& .MuiTab-root': {
-              color: 'text.secondary',
-              '&.Mui-selected': {
-                color: 'text.primary',
-              },
-            },
-            '& .MuiTabs-indicator': {
-              backgroundColor: 'text.primary',
-            },
-          }}
+          sx={{ flexShrink: 0 }}
         >
           <Tab label="Generate" disabled={!isGeminiConfigured()} />
           <Tab label="Preview" disabled={!generatedContent} />

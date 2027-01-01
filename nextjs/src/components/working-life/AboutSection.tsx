@@ -2,7 +2,7 @@
 
 import { Box, Typography } from '@mui/material';
 import { sharedProfile } from '@/data/shared-profile';
-import { space } from '../home/colors';
+import { space } from '@/theme/space';
 import { professionalHeroContent } from './content';
 
 const AboutSection = () => (

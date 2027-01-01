@@ -5,6 +5,7 @@ import {
   createGeometry,
   createProgram,
   createRandom,
+  releaseContext,
 } from '../webgl/helpers';
 import { createSprings } from '../webgl/springs';
 import { WALL_FS, WALL_VS } from './shaders';
@@ -23,6 +24,10 @@ export interface CubeWallOptions {
   /** Where cubes fly in from, relative to their place, and how far they are scattered. */
   from: Vector;
   spread: Vector;
+  /** Fills the canvas or shows the whole source, like object-fit. */
+  fit?: 'cover' | 'contain';
+  /** What stays in view when the source is cropped, like object-position, from 0 to 1. */
+  focus?: [x: number, y: number];
   /** Draws only the opaque parts of the source, in this colour. For letters. */
   ink?: Vector;
   /** Says which cubes are needed, by column and row from the bottom left. */
@@ -57,7 +62,7 @@ const glitchCurve = (t: number) => clamp01(t / 0.15) * clamp01((1 - t) / 0.6);
 export function createCubeWall(
   canvas: HTMLCanvasElement,
   source: HTMLImageElement | HTMLCanvasElement,
-  { present, cell: cellSize, reach, order, from, spread, ink, needs }: CubeWallOptions
+  { present, cell: cellSize, reach, order, from, spread, fit, focus = [0.5, 0.5], ink, needs }: CubeWallOptions
 ): CubeWall | null {
   const gl = canvas.getContext('webgl2', {
     alpha: true,
@@ -152,7 +157,9 @@ export function createCubeWall(
     gl.uniform1f(uniform('uCutout'), ink ? 1 : 0);
     gl.uniform3f(uniform('uInk'), ...(ink ?? ([0, 0, 0] as Vector)));
     const ratio = sourceRatio / (width / height);
-    gl.uniform2f(uniform('uCover'), Math.min(1, 1 / ratio), Math.min(1, ratio));
+    const limit = fit === 'contain' ? Math.max : Math.min;
+    gl.uniform2f(uniform('uCover'), limit(1, 1 / ratio), limit(1, ratio));
+    gl.uniform2f(uniform('uFocus'), ...focus);
     gl.bindVertexArray(wall);
     gl.drawArraysInstanced(gl.TRIANGLES, 0, CUBE_VERTICES, count);
   };
@@ -243,6 +250,7 @@ export function createCubeWall(
       geometry.destroy();
       gl.deleteProgram(program);
       gl.deleteTexture(texture);
+      releaseContext(gl);
     },
   };
 }

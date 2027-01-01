@@ -10,6 +10,7 @@ import {
   Paper,
   Typography,
 } from "@mui/material";
+import { space } from "@/theme/space";
 
 interface TOCItem {
   id: string;
@@ -131,7 +132,7 @@ const TableOfContents = ({ items }: TableOfContentsProps) => {
             left: 0,
             width: "100%",
             height: `${scrollProgress}%`,
-            backgroundColor: "#ff8a4c",
+            backgroundColor: space.ember,
             borderRadius: "3px 0 0 3px",
             transition: "height 0.1s ease-out",
             boxShadow: "inset 0 0 4px rgba(255, 255, 255, 0.3)",
@@ -155,12 +156,12 @@ const TableOfContents = ({ items }: TableOfContentsProps) => {
               transition: "all 0.3s ease",
               boxShadow:
                 activeId === item.id
-                  ? "0 0 8px rgba(137, 102, 93, 0.8)"
+                  ? `0 0 8px ${space.ember}`
                   : "0 0 3px rgba(0, 0, 0, 0.3)",
               border:
                 activeId === item.id
-                  ? "2px solid #89665d"
-                  : "1px solid rgba(137, 102, 93, 0.5)",
+                  ? `2px solid ${space.ember}`
+                  : `1px solid ${space.line}`,
             }}
           />
         ))}
@@ -180,10 +181,8 @@ const TableOfContents = ({ items }: TableOfContentsProps) => {
           overflowY: "hidden",
           overflowX: "hidden",
           p: 2,
-          backgroundColor: "#1b1210",
-          backgroundImage: "none",
-          border: "1px solid rgba(255, 176, 138, 0.28)",
-          borderRadius: "12px 0 0 12px",
+          backgroundColor: space.hull,
+          border: `1px solid ${space.line}`,
           transition: "all 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
           boxShadow: "-4px 0 20px rgba(0, 0, 0, 0.15)",
           pointerEvents: isHovered ? "auto" : "none",
@@ -196,7 +195,7 @@ const TableOfContents = ({ items }: TableOfContentsProps) => {
           sx={{
             mb: 2,
             fontWeight: 600,
-            color: "#fff4ee",
+            color: space.text,
             fontSize: "1rem",
             flexShrink: 0,
           }}
@@ -220,16 +219,6 @@ const TableOfContents = ({ items }: TableOfContentsProps) => {
                 sx={{
                   pl: item.level * 1.5,
                   py: 0.5,
-                  borderRadius: 1,
-                  "&.Mui-selected": {
-                    backgroundColor: "rgba(137, 102, 93, 0.15)",
-                    "&:hover": {
-                      backgroundColor: "rgba(137, 102, 93, 0.25)",
-                    },
-                  },
-                  "&:hover": {
-                    backgroundColor: "rgba(137, 102, 93, 0.08)",
-                  },
                 }}
               >
                 <ListItemText
@@ -237,7 +226,7 @@ const TableOfContents = ({ items }: TableOfContentsProps) => {
                   primaryTypographyProps={{
                     fontSize: "0.85rem",
                     fontWeight: activeId === item.id ? 600 : 400,
-                    color: activeId === item.id ? "#ff8a4c" : "#d9c4ba",
+                    color: activeId === item.id ? space.ember : space.textSoft,
                     noWrap: true,
                   }}
                 />

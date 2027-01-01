@@ -194,8 +194,8 @@ function sanitizeHtmlForPdf(html: string): string {
 // Fix MUI SVG icons - they render with currentColor which doesn't work in static HTML
 // Also remove any problematic inline styles
 function fixSvgIcons(html: string, theme: 'dark' | 'light'): string {
-  const iconColor = theme === 'dark' ? '#b0b0b0' : '#666666';
-  const accentColor = '#89665d';
+  const iconColor = theme === 'dark' ? '#c4aea4' : '#666666';
+  const accentColor = theme === 'dark' ? '#ff8a4c' : '#89665d';
 
   // Fix SVG fill="currentColor" - replace with actual color
   let fixed = html.replace(/fill="currentColor"/g, `fill="${iconColor}"`);
@@ -280,14 +280,14 @@ export async function POST(request: NextRequest) {
     const themeColors =
       params.theme === 'dark'
         ? {
-            bgPage: '#343a40',
-            bgSidebar: '#2a2e32',
-            accent: '#89665d',
-            textPrimary: '#ffffff',
-            textSecondary: '#e0e0e0',
-            textMuted: '#b0b0b0',
-            highlightBg: 'rgba(137, 102, 93, 0.15)',
-            skillBg: 'rgba(137, 102, 93, 0.2)',
+            bgPage: '#1b1210',
+            bgSidebar: '#120b09',
+            accent: '#ff8a4c',
+            textPrimary: '#fff4ee',
+            textSecondary: '#e9dad2',
+            textMuted: '#c4aea4',
+            highlightBg: 'rgba(255, 138, 76, 0.1)',
+            skillBg: 'rgba(255, 138, 76, 0.14)',
           }
         : {
             bgPage: '#ffffff',

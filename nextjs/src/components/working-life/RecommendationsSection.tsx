@@ -3,11 +3,10 @@
 import { useEffect, useState } from 'react';
 import { Box, IconButton, Typography } from '@mui/material';
 import { ChevronLeft, ChevronRight, LinkedIn } from '@mui/icons-material';
-import { SectionTitle } from '@/components/common';
-import { space } from '../home/colors';
-import { ExternalEnergyLink } from './EnergyLink';
+import { ExternalEnergyLink, SectionTitle } from '@/components/common';
+import { space } from '@/theme/space';
 import { recommendations, recommendationsSectionContent, type Recommendation } from './content';
-import { plainButton } from './styles';
+import { plainButton } from '../common/styles';
 
 // Fisher-Yates shuffle helper
 function shuffleArray<T>(array: T[]): T[] {

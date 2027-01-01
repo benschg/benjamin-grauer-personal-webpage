@@ -12,7 +12,7 @@ import {
   SkillsSection,
   TimelineSection,
 } from '@/components/working-life';
-import { space } from '@/components/home/colors';
+import { space } from '@/theme/space';
 
 const tocItems = [
   { id: 'hero', title: 'About Me', level: 1 },
@@ -29,7 +29,7 @@ const tocItems = [
 export default function WorkingLife() {
   return (
     <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: space.void, color: space.text }}>
-      <Header dark />
+      <Header />
       <TableOfContents items={tocItems} />
       {/* Clips the drone, which comes in from the side. */}
       <Box component="main" sx={{ flexGrow: 1, overflowX: 'clip', '& section[id]': { scrollMarginTop: '88px' } }}>

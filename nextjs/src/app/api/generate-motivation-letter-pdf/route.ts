@@ -61,10 +61,10 @@ async function launchBrowser(): Promise<Browser> {
 function generateLetterHtml(letter: MotivationLetter, candidateName: string, theme: 'dark' | 'light'): string {
   const colors = theme === 'dark'
     ? {
-        bg: '#343a40',
-        text: '#ffffff',
-        textSecondary: '#e0e0e0',
-        accent: '#89665d',
+        bg: '#1b1210',
+        text: '#fff4ee',
+        textSecondary: '#e9dad2',
+        accent: '#ff8a4c',
       }
     : {
         bg: '#ffffff',

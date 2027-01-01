@@ -2,7 +2,7 @@
 
 import { Box, Typography } from '@mui/material';
 import { SectionTitle } from '@/components/common';
-import { space } from '../home/colors';
+import { space } from '@/theme/space';
 import { skillsSectionContent } from './content';
 import SkillGroupRow, { FavoriteMark } from './skills/SkillGroupRow';
 import { skillGroups } from './skills/skillGroups';

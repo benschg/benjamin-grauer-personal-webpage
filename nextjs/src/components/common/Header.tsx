@@ -1,20 +1,15 @@
 'use client';
 
 import { useState } from 'react';
-import { AppBar, Toolbar, Typography, useTheme, useMediaQuery } from '@mui/material';
+import { AppBar, Box, Toolbar, Typography, useMediaQuery, type Theme } from '@mui/material';
 import Link from 'next/link';
-import { DesktopNavigation, MobileNavigation, navigationItems } from '../navigation';
+import { MobileNavigation, navigationItems } from '../navigation';
 import EnergyNavigation from '../home/energy/EnergyNavigation';
 
-interface HeaderProps {
-  /** Dark bar without a shadow, for the space theme of the homepage. */
-  dark?: boolean;
-}
-
-const Header = ({ dark = false }: HeaderProps) => {
+const Header = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  // An open menu would go on blocking the page after turning a phone to landscape.
+  const isDesktop = useMediaQuery((theme: Theme) => theme.breakpoints.up('md'));
 
   const handleDrawerToggle = () => {
     setMobileOpen(!mobileOpen);
@@ -22,18 +17,7 @@ const Header = ({ dark = false }: HeaderProps) => {
 
   return (
     <>
-      <AppBar
-        position="sticky"
-        elevation={dark ? 0 : undefined}
-        sx={
-          dark
-            ? {
-                backgroundColor: '#0d0807',
-                backgroundImage: 'none',
-              }
-            : undefined
-        }
-      >
+      <AppBar position="sticky" elevation={0}>
         <Toolbar>
           <Typography
             variant="h6"
@@ -53,11 +37,13 @@ const Header = ({ dark = false }: HeaderProps) => {
             Benjamin Grauer
           </Typography>
 
-          {/* Desktop Menu */}
-          {!isMobile && (dark ? <EnergyNavigation items={navigationItems} /> : <DesktopNavigation />)}
-
-          {/* Mobile Menu */}
-          {isMobile && <MobileNavigation open={mobileOpen} onToggle={handleDrawerToggle} />}
+          {/* The style sheet picks the menu, so that it is the right one before the script has loaded. */}
+          <Box sx={{ display: { xs: 'none', md: 'block' } }}>
+            <EnergyNavigation items={navigationItems} />
+          </Box>
+          <Box sx={{ display: { md: 'none' } }}>
+            <MobileNavigation open={mobileOpen && !isDesktop} onToggle={handleDrawerToggle} />
+          </Box>
         </Toolbar>
       </AppBar>
     </>

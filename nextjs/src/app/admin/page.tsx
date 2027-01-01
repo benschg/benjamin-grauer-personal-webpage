@@ -8,7 +8,6 @@ import {
   Typography,
   Tabs,
   Tab,
-  Paper,
   CircularProgress,
 } from '@mui/material';
 import { useAuth } from '@/contexts';
@@ -35,6 +34,12 @@ const TabPanel = ({ children, value, index }: TabPanelProps) => (
 const TAB_KEYS = ['share-links', 'references', 'contact'] as const;
 type TabKey = typeof TAB_KEYS[number];
 
+const LoadingFallback = () => (
+  <Box sx={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+    <CircularProgress />
+  </Box>
+);
+
 const AdminDashboardContent = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -57,19 +62,7 @@ const AdminDashboardContent = () => {
   }, [loading, isAdmin, router]);
 
   if (loading) {
-    return (
-      <Box
-        sx={{
-          minHeight: '100vh',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          bgcolor: '#1a1d20',
-        }}
-      >
-        <CircularProgress sx={{ color: '#89665d' }} />
-      </Box>
-    );
+    return <LoadingFallback />;
   }
 
   if (!isAdmin) {
@@ -77,87 +70,36 @@ const AdminDashboardContent = () => {
   }
 
   return (
-    <Box
-      sx={{
-        minHeight: '100vh',
-        bgcolor: '#1a1d20',
-        py: 4,
-      }}
-    >
-      <Container maxWidth="lg">
-        <Typography
-          variant="h4"
-          sx={{
-            fontFamily: 'Orbitron',
-            color: 'white',
-            mb: 3,
-            letterSpacing: '0.05em',
-          }}
-        >
-          Admin Dashboard
-        </Typography>
+    <Container component="main" maxWidth="lg" sx={{ minHeight: '100vh', py: { xs: 3, md: 5 } }}>
+      <Typography variant="h4" component="h1" sx={{ mb: 3, letterSpacing: '0.05em' }}>
+        Admin Dashboard
+      </Typography>
 
-        <Paper
-          sx={{
-            bgcolor: '#343a40',
-            borderRadius: 2,
-            overflow: 'hidden',
-          }}
-        >
-          <Tabs
-            value={currentTabIndex}
-            onChange={handleTabChange}
-            sx={{
-              borderBottom: '1px solid rgba(255,255,255,0.1)',
-              '& .MuiTab-root': {
-                color: 'rgba(255,255,255,0.7)',
-                fontFamily: 'Quicksand',
-                '&.Mui-selected': {
-                  color: '#89665d',
-                },
-              },
-              '& .MuiTabs-indicator': {
-                backgroundColor: '#89665d',
-              },
-            }}
-          >
-            <Tab label="Share Links" />
-            <Tab label="References" />
-            <Tab label="Contact Info" />
-          </Tabs>
+      <Tabs
+        value={currentTabIndex}
+        onChange={handleTabChange}
+        variant="scrollable"
+        sx={{ borderBottom: 1, borderColor: 'divider' }}
+      >
+        <Tab label="Share Links" />
+        <Tab label="References" />
+        <Tab label="Contact Info" />
+      </Tabs>
 
-          <Box sx={{ p: 3 }}>
-            <TabPanel value={currentTabIndex} index={0}>
-              <ShareLinksManager />
-            </TabPanel>
+      <TabPanel value={currentTabIndex} index={0}>
+        <ShareLinksManager />
+      </TabPanel>
 
-            <TabPanel value={currentTabIndex} index={1}>
-              <ReferencesManager />
-            </TabPanel>
+      <TabPanel value={currentTabIndex} index={1}>
+        <ReferencesManager />
+      </TabPanel>
 
-            <TabPanel value={currentTabIndex} index={2}>
-              <ContactSettingsManager />
-            </TabPanel>
-          </Box>
-        </Paper>
-      </Container>
-    </Box>
+      <TabPanel value={currentTabIndex} index={2}>
+        <ContactSettingsManager />
+      </TabPanel>
+    </Container>
   );
 };
-
-const LoadingFallback = () => (
-  <Box
-    sx={{
-      minHeight: '100vh',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      bgcolor: '#1a1d20',
-    }}
-  >
-    <CircularProgress sx={{ color: '#89665d' }} />
-  </Box>
-);
 
 const AdminDashboard = () => (
   <Suspense fallback={<LoadingFallback />}>

@@ -1,17 +1,9 @@
 'use client';
 
-import {
-  Box,
-  IconButton,
-  Drawer,
-  List,
-  ListItem,
-  ListItemButton,
-  ListItemText,
-  Typography,
-} from '@mui/material';
+import { Box, IconButton, Drawer, List, ListItem, ListItemButton, Typography } from '@mui/material';
 import { Menu as MenuIcon, Close as CloseIcon } from '@mui/icons-material';
 import Link from 'next/link';
+import { space } from '@/theme/space';
 import { navigationItems } from './NavigationLinks';
 import type { NavItem } from './NavItem';
 
@@ -22,73 +14,10 @@ interface MobileNavigationProps {
 }
 
 const MobileNavigation = ({ open, onToggle, items = navigationItems }: MobileNavigationProps) => {
-  const drawer = (
-    <Box sx={{ width: 250 }}>
-      <Box
-        sx={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          p: 2,
-          backgroundColor: 'primary.main',
-        }}
-      >
-        <Typography
-          variant="h6"
-          sx={{
-            fontFamily: '"Orbitron", sans-serif',
-            fontWeight: 700,
-            textTransform: 'uppercase',
-            letterSpacing: '1px',
-            color: 'white',
-            fontSize: '1rem',
-          }}
-        >
-          Menu
-        </Typography>
-        <IconButton
-          color="inherit"
-          aria-label="close drawer"
-          onClick={onToggle}
-          sx={{ color: 'white' }}
-        >
-          <CloseIcon />
-        </IconButton>
-      </Box>
-      <List sx={{ backgroundColor: 'background.paper', height: '100%' }}>
-        {items.map((item) => (
-          <ListItem key={item.text} disablePadding>
-            <ListItemButton
-              component={Link}
-              href={item.href}
-              onClick={onToggle}
-              sx={{
-                py: 2,
-                '&:hover': {
-                  backgroundColor: 'primary.light',
-                },
-              }}
-            >
-              <ListItemText
-                primary={item.text}
-                primaryTypographyProps={{
-                  fontFamily: '"Orbitron", sans-serif',
-                  textTransform: 'uppercase',
-                  letterSpacing: '1px',
-                  fontWeight: 600,
-                }}
-              />
-            </ListItemButton>
-          </ListItem>
-        ))}
-      </List>
-    </Box>
-  );
-
   return (
     <>
       {/* Mobile Menu Button */}
-      <IconButton color="inherit" aria-label="open drawer" edge="start" onClick={onToggle}>
+      <IconButton color="inherit" aria-label="open drawer" edge="end" onClick={onToggle}>
         <MenuIcon />
       </IconButton>
 
@@ -103,10 +32,45 @@ const MobileNavigation = ({ open, onToggle, items = navigationItems }: MobileNav
         }}
         sx={{
           display: { xs: 'block', md: 'none' },
-          '& .MuiDrawer-paper': { boxSizing: 'border-box', width: 250 },
+          '& .MuiDrawer-paper': {
+            boxSizing: 'border-box',
+            width: 'min(320px, 86vw)',
+            backgroundColor: space.void,
+            borderLeft: `1px solid ${space.line}`,
+          },
         }}
       >
-        {drawer}
+        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', minHeight: 56, pl: 3, pr: 1.5 }}>
+          <Typography variant="h6" component="p" sx={{ fontSize: '1rem', color: space.textSoft }}>
+            Menu
+          </Typography>
+          <IconButton color="inherit" aria-label="close drawer" onClick={onToggle}>
+            <CloseIcon />
+          </IconButton>
+        </Box>
+        <List disablePadding>
+          {items.map((item) => (
+            <ListItem key={item.text} disablePadding sx={{ borderTop: `1px solid ${space.line}` }}>
+              <ListItemButton
+                component={Link}
+                href={item.href}
+                onClick={onToggle}
+                sx={{
+                  px: 3,
+                  py: 2.5,
+                  fontFamily: '"Orbitron", sans-serif',
+                  fontSize: '1.15rem',
+                  fontWeight: 700,
+                  letterSpacing: '0.04em',
+                  textTransform: 'uppercase',
+                  '&:hover, &.Mui-focusVisible': { color: space.ember },
+                }}
+              >
+                {item.text}
+              </ListItemButton>
+            </ListItem>
+          ))}
+        </List>
       </Drawer>
     </>
   );

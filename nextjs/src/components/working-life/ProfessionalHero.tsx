@@ -2,17 +2,11 @@
 
 import Image from 'next/image';
 import { Box, Container, Typography } from '@mui/material';
-import { keyframes } from '@mui/material/styles';
+import { CubeTitle } from '@/components/common';
 import { sharedProfile } from '@/data/shared-profile';
-import CubeText from '../home/cubes/CubeText';
-import { space } from '../home/colors';
+import { space } from '@/theme/space';
+import { riseIn } from '../common/styles';
 import { professionalHeroContent } from './content';
-import { visuallyHidden } from './styles';
-
-const rise = keyframes`
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: none; }
-`;
 
 const ProfessionalHero = () => {
   return (
@@ -38,23 +32,7 @@ const ProfessionalHero = () => {
     >
       <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1, pointerEvents: 'none' }}>
         <Box sx={{ maxWidth: { md: '50%', lg: '56%' }, pt: { xs: 6, md: 5 }, pb: { xs: 2, md: 5 } }}>
-          <Typography
-            variant="h1"
-            sx={{
-              color: space.text,
-              fontSize: { xs: 'clamp(2.4rem, 12.5vw, 4.5rem)', md: 'clamp(3.4rem, min(6.6vw, 13vh), 6rem)' },
-              lineHeight: 1.06,
-              letterSpacing: '0.02em',
-              mb: { xs: 2.5, md: 3.5 },
-            }}
-          >
-            <Box component="span" sx={visuallyHidden}>
-              {professionalHeroContent.title}
-            </Box>
-            <span aria-hidden>
-              <CubeText lines={professionalHeroContent.title.split(' ')} />
-            </span>
-          </Typography>
+          <CubeTitle lines={professionalHeroContent.title.split(' ')} />
           {professionalHeroContent.lead.map((sentence, index) => (
             <Typography
               key={sentence}
@@ -66,8 +44,7 @@ const ProfessionalHero = () => {
                 mt: index ? 1.5 : 0,
                 color: index ? space.textSoft : space.text,
                 textWrap: 'pretty',
-                animation: `${rise} 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) ${0.9 + index * 0.25}s both`,
-                '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
+                ...riseIn(0.9 + index * 0.25),
               }}
             >
               {sentence}
