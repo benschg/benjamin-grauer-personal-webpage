@@ -3,9 +3,15 @@
 import { useState } from 'react';
 import { AppBar, Toolbar, Typography, useTheme, useMediaQuery } from '@mui/material';
 import Link from 'next/link';
-import { DesktopNavigation, MobileNavigation } from '../navigation';
+import { DesktopNavigation, MobileNavigation, navigationItems } from '../navigation';
+import EnergyNavigation from '../home/energy/EnergyNavigation';
 
-const Header = () => {
+interface HeaderProps {
+  /** Dark bar without a shadow, for the space theme of the homepage. */
+  dark?: boolean;
+}
+
+const Header = ({ dark = false }: HeaderProps) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
@@ -16,7 +22,18 @@ const Header = () => {
 
   return (
     <>
-      <AppBar position="sticky">
+      <AppBar
+        position="sticky"
+        elevation={dark ? 0 : undefined}
+        sx={
+          dark
+            ? {
+                backgroundColor: '#0d0807',
+                backgroundImage: 'none',
+              }
+            : undefined
+        }
+      >
         <Toolbar>
           <Typography
             variant="h6"
@@ -37,7 +54,7 @@ const Header = () => {
           </Typography>
 
           {/* Desktop Menu */}
-          {!isMobile && <DesktopNavigation />}
+          {!isMobile && (dark ? <EnergyNavigation items={navigationItems} /> : <DesktopNavigation />)}
 
           {/* Mobile Menu */}
           {isMobile && <MobileNavigation open={mobileOpen} onToggle={handleDrawerToggle} />}
