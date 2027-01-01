@@ -1,4 +1,5 @@
 export { default as ProfessionalHero } from './ProfessionalHero';
+export { default as AboutSection } from './AboutSection';
 export { default as DocumentCard } from './DocumentCard';
 export { default as DocumentsSection } from './DocumentsSection';
 export { default as ImpactSection } from './ImpactSection';

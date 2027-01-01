@@ -1,102 +1,70 @@
 'use client';
 
-import { Work, School, Star, Build, Assignment, Person } from '@mui/icons-material';
-import { GenericTimeline } from '@/components/common/Timeline';
-import type { TimelineEvent, FilterOption } from '@/components/common/Timeline';
+import { useState } from 'react';
+import { Box } from '@mui/material';
+import { SectionTitle } from '@/components/common';
+import { space } from '../home/colors';
 import { timelineEvents, timelineSectionContent } from './content';
+import { stations } from './content/stations';
+import { chamfer, plainButton } from './styles';
+import Milestone from './timeline/Milestone';
+import StationEntry from './timeline/StationEntry';
 
-const TimelineSection = () => {
-  const workingLifeEvents: TimelineEvent[] = timelineEvents.map((event) => ({
-    id: event.id,
-    year: parseInt(event.year),
-    title: event.title,
-    company: event.company,
-    description: event.description,
-    type: event.type,
-    skills: event.skills,
-    achievements: event.achievements,
-    image: event.image,
-  }));
+type Filter = keyof typeof timelineSectionContent.filters;
 
-  const filterOptions: FilterOption[] = [
-    { value: 'all', label: timelineSectionContent.filters.all, count: timelineEvents.length },
-    {
-      value: 'work',
-      label: timelineSectionContent.filters.work,
-      count: timelineEvents.filter((e) => e.type === 'work').length,
-    },
-    {
-      value: 'education',
-      label: timelineSectionContent.filters.education,
-      count: timelineEvents.filter((e) => e.type === 'education').length,
-    },
-    {
-      value: 'project',
-      label: timelineSectionContent.filters.project,
-      count: timelineEvents.filter((e) => e.type === 'project').length,
-    },
-    {
-      value: 'certification',
-      label: timelineSectionContent.filters.certification,
-      count: timelineEvents.filter((e) => e.type === 'certification').length,
-    },
-    {
-      value: 'personal',
-      label: timelineSectionContent.filters.personal,
-      count: timelineEvents.filter((e) => e.type === 'personal').length,
-    },
-  ];
+const filters = Object.entries(timelineSectionContent.filters).map(([value, label]) => ({
+  value: value as Filter,
+  label,
+  count: value === 'all' ? timelineEvents.length : timelineEvents.filter((event) => event.type === value).length,
+}));
 
-  const getIcon = (type: string) => {
-    switch (type) {
-      case 'education':
-        return <School />;
-      case 'achievement':
-        return <Star />;
-      case 'project':
-        return <Build />;
-      case 'certification':
-        return <Assignment />;
-      case 'personal':
-        return <Person />;
-      default:
-        return <Work />;
-    }
-  };
-
-  const getColor = (
-    type: string
-  ): 'primary' | 'secondary' | 'error' | 'info' | 'success' | 'warning' => {
-    switch (type) {
-      case 'education':
-        return 'secondary';
-      case 'achievement':
-        return 'warning';
-      case 'project':
-        return 'info';
-      case 'certification':
-        return 'success';
-      case 'personal':
-        return 'error';
-      default:
-        return 'primary';
-    }
-  };
+const TimelineSection = ({ id = 'timeline' }: { id?: string }) => {
+  const [filter, setFilter] = useState<Filter>('all');
+  const events = timelineEvents.filter((event) => filter === 'all' || event.type === filter);
 
   return (
-    <GenericTimeline
-      title={timelineSectionContent.title}
-      events={workingLifeEvents}
-      getIcon={getIcon}
-      getColor={getColor}
-      filterOptions={filterOptions}
-      showCompany={true}
-      showSkills={true}
-      showAchievements={true}
-      showDistance={false}
-      showTime={false}
-      showAchievement={false}
-    />
+    <Box component="section" id={id}>
+      <SectionTitle id={id} title={timelineSectionContent.title} sx={{ mb: 2 }} />
+      <Box role="group" aria-label="Show" sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 5 }}>
+        {filters.map(({ value, label, count }) => {
+          const active = value === filter;
+          return (
+            <Box
+              key={value}
+              component="button"
+              type="button"
+              aria-pressed={active}
+              onClick={() => setFilter(value)}
+              sx={{
+                ...plainButton,
+                px: 2,
+                py: 1,
+                fontWeight: 700,
+                fontSize: '0.95rem',
+                clipPath: chamfer(8),
+                backgroundColor: active ? space.ember : space.hull,
+                color: active ? space.void : space.textSoft,
+                transition: 'background-color 0.2s ease, color 0.2s ease',
+                '&:hover': { color: active ? space.void : space.text },
+                '&:focus-visible': { outline: `2px solid ${space.text}`, outlineOffset: '-4px' },
+              }}
+            >
+              {label} ({count})
+            </Box>
+          );
+        })}
+      </Box>
+      <Box sx={{ borderBottom: `1px solid ${space.line}` }}>
+        {events.map((event) => {
+          const station = stations[event.id];
+          return station ? (
+            <StationEntry key={event.id} event={event} station={station} />
+          ) : (
+            <Milestone key={event.id} event={event} />
+          );
+        })}
+      </Box>
+    </Box>
   );
 };
 

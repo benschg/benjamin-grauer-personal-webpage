@@ -16,7 +16,7 @@ export const timelineEvents: TimelineEvent[] = [
     id: "2026-lakera-red-team",
     year: "2026",
     title: "Engineering Manager Red Team",
-    company: "Lakera AI, a Checkpoint company",
+    company: "Lakera, a Check Point company",
     description:
       "Leading the Red Team focused on discovering and exploiting vulnerabilities in AI systems. Building tools and methodologies to validate the security and robustness of AI chatbots, agents, and RAG systems. Establishing team processes, product development strategies, and hiring practices to deliver value to customers protecting their AI implementations.",
     shortDescription:

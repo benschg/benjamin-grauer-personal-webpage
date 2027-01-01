@@ -40,7 +40,7 @@ const TableOfContents = ({ items }: TableOfContentsProps) => {
       for (const item of items) {
         const element = document.getElementById(item.id);
         if (element) {
-          const elementTop = element.offsetTop;
+          const elementTop = element.getBoundingClientRect().top + window.scrollY;
 
           if (scrollPosition >= elementTop) {
             currentActiveId = item.id;
@@ -131,7 +131,7 @@ const TableOfContents = ({ items }: TableOfContentsProps) => {
             left: 0,
             width: "100%",
             height: `${scrollProgress}%`,
-            backgroundColor: "#89665d",
+            backgroundColor: "#ff8a4c",
             borderRadius: "3px 0 0 3px",
             transition: "height 0.1s ease-out",
             boxShadow: "inset 0 0 4px rgba(255, 255, 255, 0.3)",
@@ -180,9 +180,9 @@ const TableOfContents = ({ items }: TableOfContentsProps) => {
           overflowY: "hidden",
           overflowX: "hidden",
           p: 2,
-          backgroundColor: "rgba(255, 255, 255, 0.98)",
-          backdropFilter: "blur(15px)",
-          border: "1px solid rgba(137, 102, 93, 0.2)",
+          backgroundColor: "#1b1210",
+          backgroundImage: "none",
+          border: "1px solid rgba(255, 176, 138, 0.28)",
           borderRadius: "12px 0 0 12px",
           transition: "all 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
           boxShadow: "-4px 0 20px rgba(0, 0, 0, 0.15)",
@@ -196,7 +196,7 @@ const TableOfContents = ({ items }: TableOfContentsProps) => {
           sx={{
             mb: 2,
             fontWeight: 600,
-            color: "#333",
+            color: "#fff4ee",
             fontSize: "1rem",
             flexShrink: 0,
           }}
@@ -237,7 +237,7 @@ const TableOfContents = ({ items }: TableOfContentsProps) => {
                   primaryTypographyProps={{
                     fontSize: "0.85rem",
                     fontWeight: activeId === item.id ? 600 : 400,
-                    color: activeId === item.id ? "#89665d" : "#666",
+                    color: activeId === item.id ? "#ff8a4c" : "#d9c4ba",
                     noWrap: true,
                   }}
                 />

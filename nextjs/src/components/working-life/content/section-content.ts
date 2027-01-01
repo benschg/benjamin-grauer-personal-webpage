@@ -8,7 +8,8 @@
 // ============================================================================
 export const skillsSectionContent = {
   title: 'Skills & Expertise',
-  instruction: 'Hover over skills to see detailed experience and projects. Click on mobile devices.',
+  instruction: 'Pick one to see what I have done with it.',
+  favorite: 'my favorites',
 } as const;
 
 // ============================================================================
@@ -73,6 +74,44 @@ export const impactSectionContent = {
     'Trained 200+ medical professionals at hospitals and international conferences',
     'Led migration of 30 CLI tools into one unified web platform',
   ],
+  // The highlights again, for the cubes: `count` is how many of them there are.
+  counts: [
+    {
+      layout: 'teams',
+      count: 15,
+      figure: '15',
+      text: 'teams across 2 companies transformed into lean, agile organizations',
+      unit: 'Every cube is a team.',
+    },
+    {
+      layout: 'people',
+      count: 100,
+      figure: '100+',
+      text: 'people hired into diverse engineering teams: dev-ops, 3D artists, UI/UX, web and more',
+      unit: 'Every cube is a person.',
+    },
+    {
+      layout: 'projects',
+      count: 40,
+      figure: '40+',
+      text: 'client projects delivered in healthcare, logistics and manufacturing',
+      unit: 'Every cube is a project.',
+    },
+    {
+      layout: 'audience',
+      count: 200,
+      figure: '200+',
+      text: 'medical professionals trained at hospitals and international conferences',
+      unit: 'Every cube is a medical professional.',
+    },
+    {
+      layout: 'block',
+      count: 30,
+      figure: '30 → 1',
+      text: 'CLI tools migrated into one unified web platform, led by me',
+      unit: 'Every cube is a tool. Together they are one.',
+    },
+  ],
 } as const;
 
 // ============================================================================
@@ -80,12 +119,16 @@ export const impactSectionContent = {
 // ============================================================================
 export const professionalHeroContent = {
   title: 'Working Life',
+  lead: [
+    "I've put surgeons in simulators, drones in warehouses and carbon fiber in 3D printers.",
+    'Now I lead a red team that breaks into AI systems before someone else does.',
+  ],
   subtitle:
     'Building Software & Teams that Thrive | Empowering People to Excel | Driving Innovation | 3D Specialist',
   description: `From training hundreds of surgeons on bleeding-edge medical simulators to architecting cloud solutions that revolutionized warehouse automation, I've spent 15+ years turning "what if" into "what's next." My approach is simple: Build teams where empathy meets excellence. Where diverse talents converge to create something bigger than the sum of its parts. I've grown organizations from startup to well-oiled machine, always believing that the best solutions come from people who are empowered to challenge, create, and care.
 
 Whether it's 3D graphics, cloud architecture, or team dynamics, I bring the same curiosity and passion that hooked me when I first discovered programming. Because at the end of the day, it's not just about the code. It's about the impact we make together.`,
-  profileImageAlt: 'Benjamin Grauer Profile Picture',
+  profileImageAlt: 'Benjamin Grauer, smiling with his arms crossed',
 } as const;
 
 // ============================================================================
