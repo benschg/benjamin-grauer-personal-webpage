@@ -15,7 +15,7 @@ import { space } from '../colors';
 import { isMotionPaused } from '../motion';
 import { copyPage, decodeImages } from './copyPage';
 import type { Storm } from './createStorm';
-import { PINCH_SECONDS, flight } from './flight';
+import { PINCH_SECONDS, flight, paceOf } from './flight';
 import { BALL, FUNNEL, Refraction, setLens, shapeLens } from './Refraction';
 
 interface Wormhole {
@@ -64,6 +64,8 @@ export function WormholeProvider({ children }: { children: ReactNode }) {
   const targetRef = useRef<string | null>(null);
   const arrivedRef = useRef(false);
   const canBendRef = useRef(true);
+  /** Flights since the site was loaded. */
+  const flightsRef = useRef(0);
 
   const land = useCallback(() => {
     cancelAnimationFrame(frameRef.current);
@@ -113,6 +115,8 @@ export function WormholeProvider({ children }: { children: ReactNode }) {
         if (!page || !stage || !past || !rim || isStill() || target === pathnameRef.current) return false;
 
         targetRef.current = target;
+        const pace = paceOf(flightsRef.current++);
+        const headStart = HEAD_START_MS / pace;
         window.addEventListener('wheel', preventDefault, { passive: false });
         window.addEventListener('touchmove', preventDefault, { passive: false });
         const box = button.getBoundingClientRect();
@@ -163,17 +167,17 @@ export function WormholeProvider({ children }: { children: ReactNode }) {
               void decodeImages(page, MAX_IMAGES_MS).then(() => (images = 'ready'));
             }
             if (images === 'ready') calmFrames = elapsed < 30 ? calmFrames + 1 : 0;
-            const isReady = images === 'ready' && (calmFrames >= 2 || waited > HEAD_START_MS + MAX_IMAGES_MS);
+            const isReady = images === 'ready' && (calmFrames >= 2 || waited > headStart + MAX_IMAGES_MS);
             if (waited > MAX_WAIT_MS && !arrivedRef.current) {
               land();
               return;
             }
-            if (isReady || time > 0 || waited > HEAD_START_MS) {
+            if (isReady || time > 0 || waited > headStart) {
               if (time > 0 && isReady && elapsed > 40 && ++slowFrames > MAX_SLOW_FRAMES) canBendRef.current = false;
-              time += Math.min(elapsed / 1000, 0.05);
+              time += Math.min(elapsed / 1000, 0.05) * pace;
               // Stay pinched in until there is somewhere to go.
               if (!isReady) time = Math.min(time, PINCH_SECONDS);
-              if (place(time, waited / 1000)) {
+              if (place(time, (waited / 1000) * pace)) {
                 land();
                 return;
               }

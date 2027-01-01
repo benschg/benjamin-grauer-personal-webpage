@@ -3,6 +3,9 @@ import { clamp01 } from '../webgl/helpers';
 export const PINCH_SECONDS = 0.62;
 export const FLIGHT_SECONDS = 2.3;
 
+/** The flight is only exciting the first times. After two of them it runs at double speed. */
+export const paceOf = (earlierFlights: number) => (earlierFlights < 2 ? 1 : 2);
+
 const PINCH_RADIUS = 460;
 const PINCH = 0.4;
 const BULGE = 0.15;

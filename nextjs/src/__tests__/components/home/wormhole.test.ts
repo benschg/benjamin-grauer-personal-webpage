@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FLIGHT_SECONDS, PINCH_SECONDS, flight } from '@/components/home/wormhole/flight';
+import { FLIGHT_SECONDS, PINCH_SECONDS, flight, paceOf } from '@/components/home/wormhole/flight';
 
 const screens = [
   { width: 1440, height: 900 },
@@ -37,6 +37,10 @@ describe('flight through a button', () => {
     expect(end.next.y).toBeCloseTo(y);
     expect(end.next.lens.offset).toBeCloseTo(0);
     expect(end.radius).toBeGreaterThan(Math.hypot(Math.max(x, size.width - x), Math.max(y, size.height - y)));
+  });
+
+  it('takes half the time from the third flight on', () => {
+    expect([0, 1, 2, 3, 20].map(paceOf)).toEqual([1, 1, 2, 2, 2]);
   });
 
   it('pinches the page in before the sphere appears, and then makes it bulge', () => {
