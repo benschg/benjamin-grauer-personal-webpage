@@ -186,7 +186,7 @@ const ContactSettingsManager = () => {
   if (isLoading) {
     return (
       <Box sx={{ display: 'flex', justifyContent: 'center', py: 4 }}>
-        <CircularProgress sx={{ color: '#89665d' }} />
+        <CircularProgress />
       </Box>
     );
   }
@@ -195,23 +195,18 @@ const ContactSettingsManager = () => {
     <Box>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 3 }}>
         <Box>
-          <Typography variant="h6" sx={{ color: 'white' }}>
+          <Typography variant="h6" sx={{ color: 'text.primary' }}>
             Contact Information
           </Typography>
-          <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.5)' }}>
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             Manage your public contact details and access controls
           </Typography>
         </Box>
         <Button
           variant="contained"
-          startIcon={isSaving ? <CircularProgress size={16} sx={{ color: 'white' }} /> : <SaveIcon />}
+          startIcon={isSaving ? <CircularProgress size={16} color="inherit" /> : <SaveIcon />}
           onClick={handleSave}
           disabled={isSaving || !hasChanges}
-          sx={{
-            bgcolor: '#89665d',
-            '&:hover': { bgcolor: '#6d524a' },
-            '&:disabled': { bgcolor: 'rgba(137,102,93,0.3)' },
-          }}
         >
           {isSaving ? 'Saving...' : 'Save Changes'}
         </Button>
@@ -231,12 +226,12 @@ const ContactSettingsManager = () => {
 
       <Stack spacing={3}>
         <Box>
-          <Typography variant="subtitle2" sx={{ color: 'rgba(255,255,255,0.7)', mb: 1 }}>
+          <Typography variant="subtitle2" sx={{ color: 'text.secondary', mb: 1 }}>
             Private Contact Details
           </Typography>
           <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1, mb: 2 }}>
-            <InfoIcon sx={{ fontSize: 16, color: 'rgba(255,255,255,0.4)', mt: 0.3 }} />
-            <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.5)' }}>
+            <InfoIcon sx={{ fontSize: 16, color: 'text.disabled', mt: 0.3 }} />
+            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
               Only visible to whitelisted users when they unlock privacy settings on the CV.
             </Typography>
           </Box>
@@ -248,15 +243,6 @@ const ContactSettingsManager = () => {
               fullWidth
               size="small"
               placeholder="your@email.com"
-              sx={{
-                '& .MuiOutlinedInput-root': {
-                  color: 'white',
-                  '& fieldset': { borderColor: 'rgba(255,255,255,0.2)' },
-                  '&:hover fieldset': { borderColor: 'rgba(255,255,255,0.3)' },
-                  '&.Mui-focused fieldset': { borderColor: '#89665d' },
-                },
-                '& .MuiInputLabel-root': { color: 'rgba(255,255,255,0.5)' },
-              }}
             />
             <TextField
               label="Phone Number"
@@ -265,15 +251,6 @@ const ContactSettingsManager = () => {
               fullWidth
               size="small"
               placeholder="+41 79 123 45 67"
-              sx={{
-                '& .MuiOutlinedInput-root': {
-                  color: 'white',
-                  '& fieldset': { borderColor: 'rgba(255,255,255,0.2)' },
-                  '&:hover fieldset': { borderColor: 'rgba(255,255,255,0.3)' },
-                  '&.Mui-focused fieldset': { borderColor: '#89665d' },
-                },
-                '& .MuiInputLabel-root': { color: 'rgba(255,255,255,0.5)' },
-              }}
             />
             <TextField
               label="Address"
@@ -282,28 +259,19 @@ const ContactSettingsManager = () => {
               fullWidth
               size="small"
               placeholder="Street, City, Country"
-              sx={{
-                '& .MuiOutlinedInput-root': {
-                  color: 'white',
-                  '& fieldset': { borderColor: 'rgba(255,255,255,0.2)' },
-                  '&:hover fieldset': { borderColor: 'rgba(255,255,255,0.3)' },
-                  '&.Mui-focused fieldset': { borderColor: '#89665d' },
-                },
-                '& .MuiInputLabel-root': { color: 'rgba(255,255,255,0.5)' },
-              }}
             />
           </Stack>
         </Box>
 
-        <Divider sx={{ borderColor: 'rgba(255,255,255,0.1)' }} />
+        <Divider />
 
         <Box>
-          <Typography variant="subtitle2" sx={{ color: 'rgba(255,255,255,0.7)', mb: 1 }}>
+          <Typography variant="subtitle2" sx={{ color: 'text.secondary', mb: 1 }}>
             Public Contact Details
           </Typography>
           <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1, mb: 2 }}>
-            <InfoIcon sx={{ fontSize: 16, color: 'rgba(255,255,255,0.4)', mt: 0.3 }} />
-            <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.5)' }}>
+            <InfoIcon sx={{ fontSize: 16, color: 'text.disabled', mt: 0.3 }} />
+            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
               Shown on the CV when privacy is locked. Leave empty to show &quot;Contact on request&quot;.
             </Typography>
           </Box>
@@ -315,15 +283,6 @@ const ContactSettingsManager = () => {
               fullWidth
               size="small"
               placeholder="public@email.com"
-              sx={{
-                '& .MuiOutlinedInput-root': {
-                  color: 'white',
-                  '& fieldset': { borderColor: 'rgba(255,255,255,0.2)' },
-                  '&:hover fieldset': { borderColor: 'rgba(255,255,255,0.3)' },
-                  '&.Mui-focused fieldset': { borderColor: '#89665d' },
-                },
-                '& .MuiInputLabel-root': { color: 'rgba(255,255,255,0.5)' },
-              }}
             />
             <TextField
               label="Public Address (optional)"
@@ -332,28 +291,19 @@ const ContactSettingsManager = () => {
               fullWidth
               size="small"
               placeholder="City, Country"
-              sx={{
-                '& .MuiOutlinedInput-root': {
-                  color: 'white',
-                  '& fieldset': { borderColor: 'rgba(255,255,255,0.2)' },
-                  '&:hover fieldset': { borderColor: 'rgba(255,255,255,0.3)' },
-                  '&.Mui-focused fieldset': { borderColor: '#89665d' },
-                },
-                '& .MuiInputLabel-root': { color: 'rgba(255,255,255,0.5)' },
-              }}
             />
           </Stack>
         </Box>
 
-        <Divider sx={{ borderColor: 'rgba(255,255,255,0.1)' }} />
+        <Divider />
 
         <Box>
-          <Typography variant="subtitle2" sx={{ color: 'rgba(255,255,255,0.7)', mb: 1 }}>
+          <Typography variant="subtitle2" sx={{ color: 'text.secondary', mb: 1 }}>
             Privacy Whitelist
           </Typography>
           <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1, mb: 2 }}>
-            <InfoIcon sx={{ fontSize: 16, color: 'rgba(255,255,255,0.4)', mt: 0.3 }} />
-            <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.5)' }}>
+            <InfoIcon sx={{ fontSize: 16, color: 'text.disabled', mt: 0.3 }} />
+            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
               Users with these email addresses can view private contact information on your CV when logged in.
             </Typography>
           </Box>
@@ -366,16 +316,7 @@ const ContactSettingsManager = () => {
               onChange={(e) => setNewEmail(e.target.value)}
               size="small"
               placeholder="email@example.com"
-              sx={{
-                flex: 2,
-                '& .MuiOutlinedInput-root': {
-                  color: 'white',
-                  '& fieldset': { borderColor: 'rgba(255,255,255,0.2)' },
-                  '&:hover fieldset': { borderColor: 'rgba(255,255,255,0.3)' },
-                  '&.Mui-focused fieldset': { borderColor: '#89665d' },
-                },
-                '& .MuiInputLabel-root': { color: 'rgba(255,255,255,0.5)' },
-              }}
+              sx={{ flex: 2 }}
             />
             <TextField
               label="Name (optional)"
@@ -383,27 +324,13 @@ const ContactSettingsManager = () => {
               onChange={(e) => setNewEmailName(e.target.value)}
               size="small"
               placeholder="John Doe"
-              sx={{
-                flex: 1,
-                '& .MuiOutlinedInput-root': {
-                  color: 'white',
-                  '& fieldset': { borderColor: 'rgba(255,255,255,0.2)' },
-                  '&:hover fieldset': { borderColor: 'rgba(255,255,255,0.3)' },
-                  '&.Mui-focused fieldset': { borderColor: '#89665d' },
-                },
-                '& .MuiInputLabel-root': { color: 'rgba(255,255,255,0.5)' },
-              }}
+              sx={{ flex: 1 }}
             />
             <Button
               variant="contained"
               startIcon={isAddingEmail ? <CircularProgress size={16} /> : <AddIcon />}
               onClick={handleAddEmail}
               disabled={isAddingEmail || !newEmail.trim()}
-              sx={{
-                bgcolor: '#89665d',
-                '&:hover': { bgcolor: '#6d524a' },
-                '&:disabled': { bgcolor: 'rgba(137,102,93,0.3)' },
-              }}
             >
               Add
             </Button>
@@ -411,7 +338,7 @@ const ContactSettingsManager = () => {
 
           {/* Email list */}
           {whitelistedEmails.length === 0 ? (
-            <Box sx={{ textAlign: 'center', py: 2, color: 'rgba(255,255,255,0.5)' }}>
+            <Box sx={{ textAlign: 'center', py: 2, color: 'text.secondary' }}>
               <Typography variant="body2">No whitelisted emails yet.</Typography>
             </Box>
           ) : (
@@ -419,38 +346,38 @@ const ContactSettingsManager = () => {
               <Table size="small">
                 <TableHead>
                   <TableRow>
-                    <TableCell sx={{ color: 'rgba(255,255,255,0.7)', borderColor: 'rgba(255,255,255,0.1)' }}>
+                    <TableCell>
                       Email
                     </TableCell>
-                    <TableCell sx={{ color: 'rgba(255,255,255,0.7)', borderColor: 'rgba(255,255,255,0.1)' }}>
+                    <TableCell>
                       Name
                     </TableCell>
-                    <TableCell sx={{ color: 'rgba(255,255,255,0.7)', borderColor: 'rgba(255,255,255,0.1)' }} align="right">
+                    <TableCell align="right">
                       Actions
                     </TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
                   {whitelistedEmails.map((entry) => (
-                    <TableRow key={entry.id} hover sx={{ '&:hover': { bgcolor: 'rgba(255,255,255,0.03)' } }}>
-                      <TableCell sx={{ color: 'white', borderColor: 'rgba(255,255,255,0.1)' }}>
+                    <TableRow key={entry.id} hover>
+                      <TableCell>
                         <Chip
                           label={entry.email}
                           size="small"
                           sx={{
-                            bgcolor: 'rgba(137,102,93,0.2)',
-                            color: '#89665d',
+                            bgcolor: 'action.hover',
+                            color: 'primary.main',
                           }}
                         />
                       </TableCell>
-                      <TableCell sx={{ color: 'rgba(255,255,255,0.7)', borderColor: 'rgba(255,255,255,0.1)' }}>
+                      <TableCell sx={{ color: 'text.secondary' }}>
                         {entry.name || '-'}
                       </TableCell>
-                      <TableCell sx={{ borderColor: 'rgba(255,255,255,0.1)' }} align="right">
+                      <TableCell align="right">
                         <IconButton
                           size="small"
                           onClick={() => handleDeleteEmail(entry.id)}
-                          sx={{ color: 'rgba(255,255,255,0.5)', '&:hover': { color: '#f44336' } }}
+                          sx={{ color: 'text.secondary', '&:hover': { color: '#f44336' } }}
                         >
                           <DeleteIcon fontSize="small" />
                         </IconButton>
@@ -464,8 +391,8 @@ const ContactSettingsManager = () => {
         </Box>
       </Stack>
 
-      <Box sx={{ mt: 4, p: 2, bgcolor: 'rgba(255,255,255,0.03)', borderRadius: 1 }}>
-        <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.5)' }}>
+      <Box sx={{ mt: 4, p: 2, bgcolor: 'action.hover' }}>
+        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
           <strong>Note:</strong> Contact settings are stored in the database and override environment variables.
           Changes take effect immediately after saving.
         </Typography>

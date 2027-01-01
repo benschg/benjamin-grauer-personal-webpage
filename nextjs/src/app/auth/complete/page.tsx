@@ -27,11 +27,9 @@ export default function AuthCompletePage() {
         alignItems: 'center',
         justifyContent: 'center',
         minHeight: '100vh',
-        bgcolor: '#1a1d20',
-        color: 'white',
       }}
     >
-      <CircularProgress color="inherit" sx={{ mb: 2 }} />
+      <CircularProgress sx={{ mb: 2 }} />
       <Typography>Completing sign in...</Typography>
     </Box>
   );

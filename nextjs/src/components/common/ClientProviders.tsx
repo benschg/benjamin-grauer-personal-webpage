@@ -1,6 +1,7 @@
 'use client';
 
 import { ReactNode } from 'react';
+import { WormholeProvider } from '../home/wormhole/WormholeProvider';
 import CookieConsentBanner from './CookieConsentBanner';
 
 interface ClientProvidersProps {
@@ -10,7 +11,7 @@ interface ClientProvidersProps {
 export default function ClientProviders({ children }: ClientProvidersProps) {
   return (
     <>
-      {children}
+      <WormholeProvider>{children}</WormholeProvider>
       <CookieConsentBanner />
     </>
   );

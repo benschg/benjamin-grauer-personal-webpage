@@ -1,83 +1,33 @@
-'use client';
+import { Box, Container } from '@mui/material';
+import { BackLink, Header, Footer, PageHero } from '@/components/common';
+import { ArtworkGallery } from '@/components/portfolio';
 
-import { Box, Container, Typography, Button } from '@mui/material';
-import { ArrowBack } from '@mui/icons-material';
-import { useRouter } from 'next/navigation';
-import Header from '@/components/common/Header';
-import Footer from '@/components/common/Footer';
-import ArtworkGallery from '@/components/portfolio/ArtworkGallery';
-import { motion } from 'framer-motion';
-
-const ArtGallery = () => {
-  const router = useRouter();
-
+export default function ArtGallery() {
   return (
-    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: '#343A40' }}>
+    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <Header />
-      <Box component="main" sx={{ flexGrow: 1, py: 6 }}>
-        <Container maxWidth="xl">
-          {/* Back Button */}
-          <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>
-            <Button
-              startIcon={<ArrowBack />}
-              onClick={() => router.push('/portfolio')}
-              sx={{
-                mb: 4,
-                color: 'text.secondary',
-                '&:hover': {
-                  color: 'primary.main',
-                  backgroundColor: 'rgba(137, 102, 93, 0.1)',
-                },
-              }}
-            >
-              Back to Portfolio
-            </Button>
-          </motion.div>
-
-          {/* Hero Section */}
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-          >
-            <Box sx={{ mb: 6, textAlign: 'center' }}>
-              <Typography
-                variant="h2"
-                component="h1"
-                sx={{
-                  fontSize: { xs: '2rem', md: '3rem' },
-                  fontWeight: 700,
-                  mb: 2,
-                  background: 'linear-gradient(135deg, #FF6B9D 0%, #bf9b93 100%)',
-                  backgroundClip: 'text',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                }}
-              >
-                Arts & Crafts Portfolio
-              </Typography>
-              <Typography
-                variant="h5"
-                sx={{
-                  fontSize: '1.1rem',
-                  color: 'text.secondary',
-                  maxWidth: 600,
-                  mx: 'auto',
-                }}
-              >
-                A collection of digital art, paintings, and handmade crafts showcasing creative
-                exploration beyond code
-              </Typography>
+      <Box component="main" sx={{ flexGrow: 1, overflowX: 'clip' }}>
+        <PageHero
+          before={
+            <Box sx={{ mb: { xs: 1.5, md: 2.5 } }}>
+              <BackLink href="/portfolio">Back to Portfolio</BackLink>
             </Box>
-          </motion.div>
-
-          {/* Gallery */}
-          <ArtworkGallery showFilters={true} />
+          }
+          title={['Arts', '& Crafts', 'Portfolio']}
+          text="A collection of digital art, paintings, and handmade crafts showcasing creative exploration beyond code"
+          image={{
+            src: '/portfolio/arts-and-crafts/jupiter.jpg',
+            alt: 'Poured painting with swirls like the clouds of Jupiter',
+            zoom: 1.05,
+            note: 'Jupiter, 2020',
+          }}
+          minHeight="clamp(380px, 56svh, 560px)"
+        />
+        <Container maxWidth="lg" sx={{ py: { xs: 5, md: 7 } }}>
+          <ArtworkGallery />
         </Container>
       </Box>
       <Footer />
     </Box>
   );
-};
-
-export default ArtGallery;
+}

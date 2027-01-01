@@ -45,6 +45,7 @@ import ComputerIcon from '@mui/icons-material/Computer';
 import PhoneAndroidIcon from '@mui/icons-material/PhoneAndroid';
 import TabletIcon from '@mui/icons-material/Tablet';
 import type { DisplaySettings } from '@/components/cv/contexts/types';
+import { space } from '@/theme/space';
 
 interface Visit {
   id: string;
@@ -226,11 +227,11 @@ const ShareLinksManager = () => {
   const getDeviceIcon = (device: string) => {
     switch (device) {
       case 'Mobile':
-        return <PhoneAndroidIcon sx={{ fontSize: 14, color: 'rgba(255,255,255,0.5)', mr: 0.5 }} />;
+        return <PhoneAndroidIcon sx={{ fontSize: 14, color: 'text.secondary', mr: 0.5 }} />;
       case 'Tablet':
-        return <TabletIcon sx={{ fontSize: 14, color: 'rgba(255,255,255,0.5)', mr: 0.5 }} />;
+        return <TabletIcon sx={{ fontSize: 14, color: 'text.secondary', mr: 0.5 }} />;
       default:
-        return <ComputerIcon sx={{ fontSize: 14, color: 'rgba(255,255,255,0.5)', mr: 0.5 }} />;
+        return <ComputerIcon sx={{ fontSize: 14, color: 'text.secondary', mr: 0.5 }} />;
     }
   };
 
@@ -256,20 +257,20 @@ const ShareLinksManager = () => {
           Recent Visits ({link.uniqueVisits} unique / {link.totalVisits} total)
         </Typography>
         {visits.slice(0, 10).map((visit, idx) => (
-          <Box key={visit.id} sx={{ display: 'flex', alignItems: 'center', py: 0.5, borderTop: idx > 0 ? '1px solid rgba(255,255,255,0.1)' : 'none' }}>
+          <Box key={visit.id} sx={{ display: 'flex', alignItems: 'center', py: 0.5, borderTop: idx > 0 ? `1px solid ${space.line}` : 'none' }}>
             {getDeviceIcon(visit.device)}
             <Box sx={{ flex: 1 }}>
               <Typography variant="caption" sx={{ display: 'block', fontFamily: 'Quicksand, sans-serif' }}>
                 {visit.browser} · {visit.device}
               </Typography>
-              <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.6)', fontFamily: 'Quicksand, sans-serif' }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary', fontFamily: 'Quicksand, sans-serif' }}>
                 {formatRelativeTime(visit.visitedAt)}
               </Typography>
             </Box>
           </Box>
         ))}
         {visits.length > 10 && (
-          <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.5)', display: 'block', mt: 1, fontFamily: 'Quicksand, sans-serif' }}>
+          <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mt: 1, fontFamily: 'Quicksand, sans-serif' }}>
             +{visits.length - 10} more visits
           </Typography>
         )}
@@ -307,7 +308,7 @@ const ShareLinksManager = () => {
   if (isLoading) {
     return (
       <Box sx={{ display: 'flex', justifyContent: 'center', py: 4 }}>
-        <CircularProgress sx={{ color: '#89665d' }} />
+        <CircularProgress />
       </Box>
     );
   }
@@ -316,15 +317,15 @@ const ShareLinksManager = () => {
     <Box>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
         <Box>
-          <Typography variant="h6" sx={{ color: 'white' }}>
+          <Typography variant="h6" sx={{ color: 'text.primary' }}>
             Share Links
           </Typography>
-          <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.5)' }}>
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             Track visits to your shared CV links
           </Typography>
         </Box>
         <Tooltip title="Refresh">
-          <IconButton onClick={fetchLinks} sx={{ color: 'rgba(255,255,255,0.7)' }}>
+          <IconButton onClick={fetchLinks} sx={{ color: 'text.secondary' }}>
             <RefreshIcon />
           </IconButton>
         </Tooltip>
@@ -337,7 +338,7 @@ const ShareLinksManager = () => {
       )}
 
       {links.length === 0 ? (
-        <Box sx={{ textAlign: 'center', py: 4, color: 'rgba(255,255,255,0.5)' }}>
+        <Box sx={{ textAlign: 'center', py: 4, color: 'text.secondary' }}>
           <Typography>No share links yet.</Typography>
           <Typography variant="body2" sx={{ mt: 1 }}>
             Create one by clicking the share button on the CV page.
@@ -345,72 +346,71 @@ const ShareLinksManager = () => {
         </Box>
       ) : (
         <TableContainer>
-          <Table size="small">
+          <Table size="small" sx={{ '& td, & th': { whiteSpace: 'nowrap' } }}>
             <TableHead>
               <TableRow>
-                <TableCell sx={{ color: 'rgba(255,255,255,0.7)', borderColor: 'rgba(255,255,255,0.1)' }}>
+                <TableCell>
                   Short Code
                 </TableCell>
-                <TableCell sx={{ color: 'rgba(255,255,255,0.7)', borderColor: 'rgba(255,255,255,0.1)' }}>
+                <TableCell>
                   Version
                 </TableCell>
-                <TableCell sx={{ color: 'rgba(255,255,255,0.7)', borderColor: 'rgba(255,255,255,0.1)' }}>
+                <TableCell>
                   Settings
                 </TableCell>
-                <TableCell sx={{ color: 'rgba(255,255,255,0.7)', borderColor: 'rgba(255,255,255,0.1)' }} align="center">
+                <TableCell align="center">
                   Visits
                 </TableCell>
-                <TableCell sx={{ color: 'rgba(255,255,255,0.7)', borderColor: 'rgba(255,255,255,0.1)' }}>
+                <TableCell>
                   Last Visit
                 </TableCell>
-                <TableCell sx={{ color: 'rgba(255,255,255,0.7)', borderColor: 'rgba(255,255,255,0.1)' }} align="right">
+                <TableCell align="right">
                   Actions
                 </TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               {links.map((link) => (
-                <TableRow key={link.id} hover sx={{ '&:hover': { bgcolor: 'rgba(255,255,255,0.03)' } }}>
-                  <TableCell sx={{ color: 'white', borderColor: 'rgba(255,255,255,0.1)' }}>
+                <TableRow key={link.id} hover>
+                  <TableCell>
                     <Typography
                       component="span"
                       sx={{
                         fontFamily: 'monospace',
-                        color: '#89665d',
-                        bgcolor: 'rgba(137,102,93,0.1)',
+                        color: 'primary.main',
+                        bgcolor: 'action.hover',
                         px: 1,
                         py: 0.5,
-                        borderRadius: 1,
                       }}
                     >
                       /s/{link.shortCode}
                     </Typography>
                   </TableCell>
-                  <TableCell sx={{ color: 'white', borderColor: 'rgba(255,255,255,0.1)' }}>
+                  <TableCell>
                     <Chip
                       label={link.versionName || 'Default'}
                       size="small"
                       sx={{
-                        bgcolor: 'rgba(255,255,255,0.1)',
-                        color: 'white',
+                        bgcolor: 'action.hover',
+                        color: 'text.primary',
                         fontSize: '0.75rem',
                       }}
                     />
                   </TableCell>
-                  <TableCell sx={{ borderColor: 'rgba(255,255,255,0.1)' }}>
+                  <TableCell>
                     <Box sx={{ display: 'flex', gap: 0.5, flexWrap: 'wrap' }}>
                       <Tooltip title={link.settings?.theme === 'light' ? 'Light mode' : 'Dark mode'}>
                         {link.settings?.theme === 'light' ? (
                           <LightModeIcon sx={{ fontSize: 16, color: '#ffd54f' }} />
                         ) : (
-                          <DarkModeIcon sx={{ fontSize: 16, color: 'rgba(255,255,255,0.5)' }} />
+                          <DarkModeIcon sx={{ fontSize: 16, color: 'text.secondary' }} />
                         )}
                       </Tooltip>
                       <Tooltip title={link.settings?.showPhoto ? 'Photo shown' : 'Photo hidden'}>
                         {link.settings?.showPhoto ? (
-                          <PersonIcon sx={{ fontSize: 16, color: 'rgba(255,255,255,0.5)' }} />
+                          <PersonIcon sx={{ fontSize: 16, color: 'text.secondary' }} />
                         ) : (
-                          <PersonOffIcon sx={{ fontSize: 16, color: 'rgba(255,255,255,0.3)' }} />
+                          <PersonOffIcon sx={{ fontSize: 16, color: 'text.disabled' }} />
                         )}
                       </Tooltip>
                       {link.settings?.privacyLevel !== 'none' && (
@@ -420,22 +420,22 @@ const ShareLinksManager = () => {
                       )}
                       {link.settings?.showExperience && (
                         <Tooltip title="Experience pages included">
-                          <WorkHistoryIcon sx={{ fontSize: 16, color: 'rgba(255,255,255,0.5)' }} />
+                          <WorkHistoryIcon sx={{ fontSize: 16, color: 'text.secondary' }} />
                         </Tooltip>
                       )}
                       {link.settings?.showAttachments && (
                         <Tooltip title="Attachments included">
-                          <AttachFileIcon sx={{ fontSize: 16, color: '#89665d' }} />
+                          <AttachFileIcon sx={{ fontSize: 16, color: 'primary.main' }} />
                         </Tooltip>
                       )}
                       {link.settings?.showExport && (
                         <Tooltip title="Export panel visible">
-                          <DownloadIcon sx={{ fontSize: 16, color: '#89665d' }} />
+                          <DownloadIcon sx={{ fontSize: 16, color: 'primary.main' }} />
                         </Tooltip>
                       )}
                     </Box>
                   </TableCell>
-                  <TableCell sx={{ borderColor: 'rgba(255,255,255,0.1)' }} align="center">
+                  <TableCell align="center">
                     <Tooltip
                       title={renderVisitsTooltip(link)}
                       onOpen={() => fetchVisitsForLink(link.id)}
@@ -443,11 +443,7 @@ const ShareLinksManager = () => {
                       arrow
                       slotProps={{
                         tooltip: {
-                          sx: {
-                            bgcolor: '#2a2e32',
-                            '& .MuiTooltip-arrow': { color: '#2a2e32' },
-                            maxWidth: 350,
-                          },
+                          sx: { maxWidth: 350 },
                         },
                       }}
                     >
@@ -460,24 +456,23 @@ const ShareLinksManager = () => {
                           cursor: 'pointer',
                           py: 0.5,
                           px: 1,
-                          borderRadius: 1,
-                          '&:hover': { bgcolor: 'rgba(255,255,255,0.05)' },
+                          '&:hover': { bgcolor: 'action.hover' },
                         }}
                       >
-                        <VisibilityIcon sx={{ fontSize: 16, color: 'rgba(255,255,255,0.5)' }} />
-                        <Typography sx={{ color: 'white' }}>{link.uniqueVisits} / {link.totalVisits}</Typography>
+                        <VisibilityIcon sx={{ fontSize: 16, color: 'text.secondary' }} />
+                        <Typography sx={{ color: 'text.primary' }}>{link.uniqueVisits} / {link.totalVisits}</Typography>
                       </Box>
                     </Tooltip>
                   </TableCell>
-                  <TableCell sx={{ color: 'rgba(255,255,255,0.7)', borderColor: 'rgba(255,255,255,0.1)' }}>
+                  <TableCell sx={{ color: 'text.secondary' }}>
                     {formatRelativeTime(link.lastVisitedAt)}
                   </TableCell>
-                  <TableCell sx={{ borderColor: 'rgba(255,255,255,0.1)' }} align="right">
+                  <TableCell align="right">
                     <Tooltip title="Edit settings">
                       <IconButton
                         size="small"
                         onClick={() => handleEditClick(link)}
-                        sx={{ color: 'rgba(255,255,255,0.5)', '&:hover': { color: '#89665d' } }}
+                        sx={{ color: 'text.secondary', '&:hover': { color: 'primary.main' } }}
                       >
                         <EditIcon fontSize="small" />
                       </IconButton>
@@ -486,7 +481,7 @@ const ShareLinksManager = () => {
                       <IconButton
                         size="small"
                         onClick={() => window.open(link.shortUrl, '_blank')}
-                        sx={{ color: 'rgba(255,255,255,0.5)' }}
+                        sx={{ color: 'text.secondary' }}
                       >
                         <OpenInNewIcon fontSize="small" />
                       </IconButton>
@@ -495,7 +490,7 @@ const ShareLinksManager = () => {
                       <IconButton
                         size="small"
                         onClick={() => handleCopy(link.shortUrl, link.id)}
-                        sx={{ color: copySuccess === link.id ? '#4caf50' : 'rgba(255,255,255,0.5)' }}
+                        sx={{ color: copySuccess === link.id ? 'success.main' : 'text.secondary' }}
                       >
                         <ContentCopyIcon fontSize="small" />
                       </IconButton>
@@ -504,7 +499,7 @@ const ShareLinksManager = () => {
                       <IconButton
                         size="small"
                         onClick={() => handleDeleteClick(link)}
-                        sx={{ color: 'rgba(255,255,255,0.5)', '&:hover': { color: '#f44336' } }}
+                        sx={{ color: 'text.secondary', '&:hover': { color: '#f44336' } }}
                       >
                         <DeleteIcon fontSize="small" />
                       </IconButton>
@@ -517,8 +512,8 @@ const ShareLinksManager = () => {
         </TableContainer>
       )}
 
-      <Box sx={{ mt: 3, p: 2, bgcolor: 'rgba(255,255,255,0.03)', borderRadius: 1 }}>
-        <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.5)' }}>
+      <Box sx={{ mt: 3, p: 2, bgcolor: 'action.hover' }}>
+        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
           <strong>Total Links:</strong> {links.length} &nbsp;|&nbsp;
           <strong>Total Visits:</strong> {links.reduce((sum, l) => sum + l.totalVisits, 0)} &nbsp;|&nbsp;
           <strong>Unique Visitors:</strong> {links.reduce((sum, l) => sum + l.uniqueVisits, 0)}
@@ -529,45 +524,39 @@ const ShareLinksManager = () => {
       <Dialog
         open={deleteDialogOpen}
         onClose={handleDeleteCancel}
-        PaperProps={{
-          sx: {
-            bgcolor: '#343a40',
-            color: 'white',
-            minWidth: 350,
-          },
-        }}
+        PaperProps={{ sx: { minWidth: 350 } }}
       >
         <DialogTitle sx={{ fontFamily: 'Orbitron', fontSize: '1.1rem' }}>
           Delete Share Link
         </DialogTitle>
         <DialogContent>
-          <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.7)' }}>
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             Are you sure you want to delete this share link?
           </Typography>
           {linkToDelete && (
-            <Box sx={{ mt: 2, p: 1.5, bgcolor: 'rgba(255,255,255,0.05)', borderRadius: 1 }}>
+            <Box sx={{ mt: 2, p: 1.5, bgcolor: 'action.hover' }}>
               <Typography
                 sx={{
                   fontFamily: 'monospace',
-                  color: '#89665d',
+                  color: 'primary.main',
                   fontSize: '0.9rem',
                 }}
               >
                 /s/{linkToDelete.shortCode}
               </Typography>
-              <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.5)' }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                 {linkToDelete.totalVisits} visits · {linkToDelete.versionName}
               </Typography>
             </Box>
           )}
-          <Typography variant="body2" sx={{ mt: 2, color: 'rgba(255,255,255,0.5)' }}>
+          <Typography variant="body2" sx={{ mt: 2, color: 'text.secondary' }}>
             This action cannot be undone. All visit statistics will be permanently deleted.
           </Typography>
         </DialogContent>
         <DialogActions sx={{ px: 3, pb: 2 }}>
           <Button
             onClick={handleDeleteCancel}
-            sx={{ color: 'rgba(255,255,255,0.7)' }}
+            sx={{ color: 'text.secondary' }}
             disabled={isDeleting}
           >
             Cancel
@@ -590,29 +579,23 @@ const ShareLinksManager = () => {
         onClose={handleEditCancel}
         maxWidth="sm"
         fullWidth
-        PaperProps={{
-          sx: {
-            bgcolor: '#343a40',
-            color: 'white',
-          },
-        }}
       >
         <DialogTitle sx={{ fontFamily: 'Orbitron', fontSize: '1.1rem' }}>
           Edit Share Link Settings
         </DialogTitle>
         <DialogContent>
           {linkToEdit && (
-            <Box sx={{ mb: 2, p: 1.5, bgcolor: 'rgba(255,255,255,0.05)', borderRadius: 1 }}>
+            <Box sx={{ mb: 2, p: 1.5, bgcolor: 'action.hover' }}>
               <Typography
                 sx={{
                   fontFamily: 'monospace',
-                  color: '#89665d',
+                  color: 'primary.main',
                   fontSize: '0.9rem',
                 }}
               >
                 /s/{linkToEdit.shortCode}
               </Typography>
-              <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.5)' }}>
+              <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                 {linkToEdit.versionName}
               </Typography>
             </Box>
@@ -622,7 +605,7 @@ const ShareLinksManager = () => {
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
               {/* Theme */}
               <Box>
-                <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.7)', mb: 1 }}>
+                <Typography variant="body2" sx={{ color: 'text.secondary', mb: 1 }}>
                   Theme
                 </Typography>
                 <ToggleButtonGroup
@@ -630,16 +613,6 @@ const ShareLinksManager = () => {
                   exclusive
                   onChange={(_, value) => value && setEditSettings({ ...editSettings, theme: value })}
                   size="small"
-                  sx={{
-                    '& .MuiToggleButton-root': {
-                      color: 'rgba(255,255,255,0.5)',
-                      borderColor: 'rgba(255,255,255,0.2)',
-                      '&.Mui-selected': {
-                        color: '#89665d',
-                        bgcolor: 'rgba(137,102,93,0.2)',
-                      },
-                    },
-                  }}
                 >
                   <ToggleButton value="dark">
                     <DarkModeIcon sx={{ mr: 0.5, fontSize: 18 }} />
@@ -652,11 +625,11 @@ const ShareLinksManager = () => {
                 </ToggleButtonGroup>
               </Box>
 
-              <Divider sx={{ borderColor: 'rgba(255,255,255,0.1)' }} />
+              <Divider />
 
               {/* Privacy Level */}
               <Box>
-                <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.7)', mb: 1 }}>
+                <Typography variant="body2" sx={{ color: 'text.secondary', mb: 1 }}>
                   Privacy Level
                 </Typography>
                 <ToggleButtonGroup
@@ -664,16 +637,6 @@ const ShareLinksManager = () => {
                   exclusive
                   onChange={(_, value) => value && setEditSettings({ ...editSettings, privacyLevel: value })}
                   size="small"
-                  sx={{
-                    '& .MuiToggleButton-root': {
-                      color: 'rgba(255,255,255,0.5)',
-                      borderColor: 'rgba(255,255,255,0.2)',
-                      '&.Mui-selected': {
-                        color: '#89665d',
-                        bgcolor: 'rgba(137,102,93,0.2)',
-                      },
-                    },
-                  }}
                 >
                   <ToggleButton value="none">None</ToggleButton>
                   <ToggleButton value="partial">Partial</ToggleButton>
@@ -681,7 +644,7 @@ const ShareLinksManager = () => {
                 </ToggleButtonGroup>
               </Box>
 
-              <Divider sx={{ borderColor: 'rgba(255,255,255,0.1)' }} />
+              <Divider />
 
               {/* Toggle switches */}
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
@@ -690,19 +653,14 @@ const ShareLinksManager = () => {
                     <Switch
                       checked={editSettings.showPhoto}
                       onChange={(e) => setEditSettings({ ...editSettings, showPhoto: e.target.checked })}
-                      sx={{
-                        '& .MuiSwitch-switchBase.Mui-checked': { color: '#89665d' },
-                        '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': { bgcolor: '#89665d' },
-                      }}
                     />
                   }
                   label={
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                      <PersonIcon sx={{ fontSize: 18, color: 'rgba(255,255,255,0.5)' }} />
+                      <PersonIcon sx={{ fontSize: 18, color: 'text.secondary' }} />
                       <Typography variant="body2">Show Photo</Typography>
                     </Box>
                   }
-                  sx={{ color: 'white' }}
                 />
 
                 <FormControlLabel
@@ -710,19 +668,14 @@ const ShareLinksManager = () => {
                     <Switch
                       checked={editSettings.showExperience}
                       onChange={(e) => setEditSettings({ ...editSettings, showExperience: e.target.checked })}
-                      sx={{
-                        '& .MuiSwitch-switchBase.Mui-checked': { color: '#89665d' },
-                        '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': { bgcolor: '#89665d' },
-                      }}
                     />
                   }
                   label={
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                      <WorkHistoryIcon sx={{ fontSize: 18, color: 'rgba(255,255,255,0.5)' }} />
+                      <WorkHistoryIcon sx={{ fontSize: 18, color: 'text.secondary' }} />
                       <Typography variant="body2">Show Experience Pages</Typography>
                     </Box>
                   }
-                  sx={{ color: 'white' }}
                 />
 
                 <FormControlLabel
@@ -730,19 +683,14 @@ const ShareLinksManager = () => {
                     <Switch
                       checked={editSettings.showAttachments}
                       onChange={(e) => setEditSettings({ ...editSettings, showAttachments: e.target.checked })}
-                      sx={{
-                        '& .MuiSwitch-switchBase.Mui-checked': { color: '#89665d' },
-                        '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': { bgcolor: '#89665d' },
-                      }}
                     />
                   }
                   label={
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                      <AttachFileIcon sx={{ fontSize: 18, color: 'rgba(255,255,255,0.5)' }} />
+                      <AttachFileIcon sx={{ fontSize: 18, color: 'text.secondary' }} />
                       <Typography variant="body2">Show Attachments</Typography>
                     </Box>
                   }
-                  sx={{ color: 'white' }}
                 />
 
                 <FormControlLabel
@@ -750,19 +698,14 @@ const ShareLinksManager = () => {
                     <Switch
                       checked={editSettings.showExport}
                       onChange={(e) => setEditSettings({ ...editSettings, showExport: e.target.checked })}
-                      sx={{
-                        '& .MuiSwitch-switchBase.Mui-checked': { color: '#89665d' },
-                        '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': { bgcolor: '#89665d' },
-                      }}
                     />
                   }
                   label={
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                      <DownloadIcon sx={{ fontSize: 18, color: 'rgba(255,255,255,0.5)' }} />
+                      <DownloadIcon sx={{ fontSize: 18, color: 'text.secondary' }} />
                       <Typography variant="body2">Open Export Panel</Typography>
                     </Box>
                   }
-                  sx={{ color: 'white' }}
                 />
               </Box>
             </Box>
@@ -771,7 +714,7 @@ const ShareLinksManager = () => {
         <DialogActions sx={{ px: 3, pb: 2 }}>
           <Button
             onClick={handleEditCancel}
-            sx={{ color: 'rgba(255,255,255,0.7)' }}
+            sx={{ color: 'text.secondary' }}
             disabled={isSaving}
           >
             Cancel
@@ -781,10 +724,6 @@ const ShareLinksManager = () => {
             variant="contained"
             disabled={isSaving}
             startIcon={isSaving ? <CircularProgress size={16} color="inherit" /> : <SaveIcon />}
-            sx={{
-              bgcolor: '#89665d',
-              '&:hover': { bgcolor: '#6d5149' },
-            }}
           >
             {isSaving ? 'Saving...' : 'Save Changes'}
           </Button>

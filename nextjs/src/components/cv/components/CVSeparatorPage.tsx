@@ -27,17 +27,17 @@ const certificates = [
 ];
 
 const CVSeparatorPage = ({ zoom = 0 }: CVSeparatorPageProps) => {
-  const { theme, showAttachments } = useCVTheme();
+  const { showAttachments } = useCVTheme();
 
   if (!showAttachments) {
     return null;
   }
 
-  const isDark = theme === 'dark';
-  const bgColor = isDark ? '#343a40' : '#ffffff';
-  const textColor = isDark ? '#ffffff' : '#1a1a1a';
-  const mutedColor = isDark ? '#b0b0b0' : '#666666';
-  const accentColor = '#89665d';
+  const bgColor = 'var(--cv-bg-page)';
+  const textColor = 'var(--cv-text-primary)';
+  const mutedColor = 'var(--cv-text-muted)';
+  const accentColor = 'var(--cv-accent)';
+  const lineColor = 'var(--cv-line)';
 
   // Calculate CSS custom properties for manual zoom (matching CVPage)
   const getZoomStyles = (): React.CSSProperties => {
@@ -72,7 +72,7 @@ const CVSeparatorPage = ({ zoom = 0 }: CVSeparatorPageProps) => {
           left: 0,
           right: 0,
           height: '20px',
-          backgroundColor: accentColor,
+          backgroundColor: lineColor,
         }}
       />
 
@@ -84,7 +84,7 @@ const CVSeparatorPage = ({ zoom = 0 }: CVSeparatorPageProps) => {
           left: 0,
           right: 0,
           height: '20px',
-          backgroundColor: accentColor,
+          backgroundColor: lineColor,
         }}
       />
 
@@ -130,7 +130,7 @@ const CVSeparatorPage = ({ zoom = 0 }: CVSeparatorPageProps) => {
           style={{
             width: '200px',
             height: '3px',
-            backgroundColor: accentColor,
+            backgroundColor: lineColor,
             marginBottom: '32px',
           }}
         />
@@ -154,7 +154,7 @@ const CVSeparatorPage = ({ zoom = 0 }: CVSeparatorPageProps) => {
                 color: accentColor,
                 margin: '0 0 12px 0',
                 paddingBottom: '4px',
-                borderBottom: `2px solid ${accentColor}`,
+                borderBottom: `2px solid ${lineColor}`,
               }}
             >
               References ({references.length})
@@ -207,7 +207,7 @@ const CVSeparatorPage = ({ zoom = 0 }: CVSeparatorPageProps) => {
                 color: accentColor,
                 margin: '0 0 12px 0',
                 paddingBottom: '4px',
-                borderBottom: `2px solid ${accentColor}`,
+                borderBottom: `2px solid ${lineColor}`,
               }}
             >
               Certificates ({certificates.length})

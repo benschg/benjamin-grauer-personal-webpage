@@ -81,7 +81,6 @@ const TextBlock = ({ content, maxHeight = 200 }: TextBlockProps) => (
     sx={{
       bgcolor: 'rgba(0,0,0,0.2)',
       p: 1.5,
-      borderRadius: 1,
       maxHeight,
       overflow: 'auto',
       fontFamily: 'monospace',
@@ -156,13 +155,7 @@ const LLMInputDataDialog = ({ open, onClose, version }: LLMInputDataDialogProps)
       onClose={onClose}
       maxWidth="md"
       fullWidth
-      PaperProps={{
-        sx: {
-          bgcolor: '#343a40',
-          color: 'white',
-          maxHeight: '90vh',
-        },
-      }}
+      PaperProps={{ sx: { maxHeight: '90vh' } }}
     >
       <DialogTitle
         sx={{
@@ -179,10 +172,9 @@ const LLMInputDataDialog = ({ open, onClose, version }: LLMInputDataDialogProps)
           variant="caption"
           sx={{
             ml: 'auto',
-            bgcolor: 'rgba(137, 102, 93, 0.3)',
+            bgcolor: 'action.hover',
             px: 1.5,
             py: 0.5,
-            borderRadius: 1,
           }}
         >
           {version.name}
@@ -201,11 +193,11 @@ const LLMInputDataDialog = ({ open, onClose, version }: LLMInputDataDialogProps)
               <Accordion
                 expanded={expandedPanels.includes('llm-metadata')}
                 onChange={handlePanelChange('llm-metadata')}
-                sx={{ bgcolor: 'rgba(255,255,255,0.05)', color: 'white' }}
+                sx={{ bgcolor: 'action.hover', color: 'text.primary' }}
               >
-                <AccordionSummary expandIcon={<ExpandMoreIcon sx={{ color: 'white' }} />}>
+                <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                   <SectionHeader
-                    icon={<SmartToyIcon sx={{ color: '#89665d' }} />}
+                    icon={<SmartToyIcon color="primary" />}
                     title="LLM Metadata"
                     copiedSection={copiedSection}
                     onCopy={handleCopy}
@@ -214,19 +206,19 @@ const LLMInputDataDialog = ({ open, onClose, version }: LLMInputDataDialogProps)
                 <AccordionDetails>
                   <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2 }}>
                     <Box>
-                      <Typography variant="caption" color="rgba(255,255,255,0.6)">
+                      <Typography variant="caption" color="text.secondary">
                         Model
                       </Typography>
                       <Typography>{llm_metadata.model}</Typography>
                     </Box>
                     <Box>
-                      <Typography variant="caption" color="rgba(255,255,255,0.6)">
+                      <Typography variant="caption" color="text.secondary">
                         Prompt Version
                       </Typography>
                       <Typography>{llm_metadata.promptVersion}</Typography>
                     </Box>
                     <Box>
-                      <Typography variant="caption" color="rgba(255,255,255,0.6)">
+                      <Typography variant="caption" color="text.secondary">
                         Generated At
                       </Typography>
                       <Typography>
@@ -244,11 +236,11 @@ const LLMInputDataDialog = ({ open, onClose, version }: LLMInputDataDialogProps)
                 <Accordion
                   expanded={expandedPanels.includes('job-context')}
                   onChange={handlePanelChange('job-context')}
-                  sx={{ bgcolor: 'rgba(255,255,255,0.05)', color: 'white' }}
+                  sx={{ bgcolor: 'action.hover', color: 'text.primary' }}
                 >
-                  <AccordionSummary expandIcon={<ExpandMoreIcon sx={{ color: 'white' }} />}>
+                  <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                     <SectionHeader
-                      icon={<BusinessIcon sx={{ color: '#89665d' }} />}
+                      icon={<BusinessIcon color="primary" />}
                       title="Job Context"
                       copiedSection={copiedSection}
                       onCopy={handleCopy}
@@ -259,7 +251,7 @@ const LLMInputDataDialog = ({ open, onClose, version }: LLMInputDataDialogProps)
                       {/* Company & Position */}
                       <Box sx={{ display: 'flex', gap: 3, flexWrap: 'wrap' }}>
                         <Box>
-                          <Typography variant="caption" color="rgba(255,255,255,0.6)">
+                          <Typography variant="caption" color="text.secondary">
                             <BusinessIcon sx={{ fontSize: 14, mr: 0.5, verticalAlign: 'middle' }} />
                             Company
                           </Typography>
@@ -268,7 +260,7 @@ const LLMInputDataDialog = ({ open, onClose, version }: LLMInputDataDialogProps)
                           </Typography>
                         </Box>
                         <Box>
-                          <Typography variant="caption" color="rgba(255,255,255,0.6)">
+                          <Typography variant="caption" color="text.secondary">
                             <WorkIcon sx={{ fontSize: 14, mr: 0.5, verticalAlign: 'middle' }} />
                             Position
                           </Typography>
@@ -281,7 +273,7 @@ const LLMInputDataDialog = ({ open, onClose, version }: LLMInputDataDialogProps)
                       {/* Job Posting URL */}
                       {job_context.jobPostingUrl && (
                         <Box>
-                          <Typography variant="caption" color="rgba(255,255,255,0.6)">
+                          <Typography variant="caption" color="text.secondary">
                             <LinkIcon sx={{ fontSize: 14, mr: 0.5, verticalAlign: 'middle' }} />
                             Job Posting URL
                           </Typography>
@@ -292,7 +284,7 @@ const LLMInputDataDialog = ({ open, onClose, version }: LLMInputDataDialogProps)
                             rel="noopener noreferrer"
                             sx={{
                               display: 'block',
-                              color: '#89665d',
+                              color: 'primary.main',
                               textDecoration: 'none',
                               wordBreak: 'break-all',
                               '&:hover': { textDecoration: 'underline' },
@@ -306,7 +298,7 @@ const LLMInputDataDialog = ({ open, onClose, version }: LLMInputDataDialogProps)
                       {/* Company Website */}
                       {job_context.companyWebsite && (
                         <Box>
-                          <Typography variant="caption" color="rgba(255,255,255,0.6)">
+                          <Typography variant="caption" color="text.secondary">
                             <LinkIcon sx={{ fontSize: 14, mr: 0.5, verticalAlign: 'middle' }} />
                             Company Website
                           </Typography>
@@ -317,7 +309,7 @@ const LLMInputDataDialog = ({ open, onClose, version }: LLMInputDataDialogProps)
                             rel="noopener noreferrer"
                             sx={{
                               display: 'block',
-                              color: '#89665d',
+                              color: 'primary.main',
                               textDecoration: 'none',
                               wordBreak: 'break-all',
                               '&:hover': { textDecoration: 'underline' },
@@ -331,7 +323,7 @@ const LLMInputDataDialog = ({ open, onClose, version }: LLMInputDataDialogProps)
                       {/* Uploaded File */}
                       {job_context.uploadedFileName && (
                         <Box>
-                          <Typography variant="caption" color="rgba(255,255,255,0.6)">
+                          <Typography variant="caption" color="text.secondary">
                             <DescriptionIcon sx={{ fontSize: 14, mr: 0.5, verticalAlign: 'middle' }} />
                             Uploaded File
                           </Typography>
@@ -347,11 +339,11 @@ const LLMInputDataDialog = ({ open, onClose, version }: LLMInputDataDialogProps)
                   <Accordion
                     expanded={expandedPanels.includes('job-posting')}
                     onChange={handlePanelChange('job-posting')}
-                    sx={{ bgcolor: 'rgba(255,255,255,0.05)', color: 'white' }}
+                    sx={{ bgcolor: 'action.hover', color: 'text.primary' }}
                   >
-                    <AccordionSummary expandIcon={<ExpandMoreIcon sx={{ color: 'white' }} />}>
+                    <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                       <SectionHeader
-                        icon={<DescriptionIcon sx={{ color: '#89665d' }} />}
+                        icon={<DescriptionIcon color="primary" />}
                         title="Job Posting Text"
                         copyText={job_context.jobPosting}
                         copyId="job-posting"
@@ -370,11 +362,11 @@ const LLMInputDataDialog = ({ open, onClose, version }: LLMInputDataDialogProps)
                   <Accordion
                     expanded={expandedPanels.includes('custom-instructions')}
                     onChange={handlePanelChange('custom-instructions')}
-                    sx={{ bgcolor: 'rgba(255,255,255,0.05)', color: 'white' }}
+                    sx={{ bgcolor: 'action.hover', color: 'text.primary' }}
                   >
-                    <AccordionSummary expandIcon={<ExpandMoreIcon sx={{ color: 'white' }} />}>
+                    <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                       <SectionHeader
-                        icon={<TuneIcon sx={{ color: '#89665d' }} />}
+                        icon={<TuneIcon color="primary" />}
                         title="Custom Instructions"
                         copyText={job_context.customInstructions}
                         copyId="custom-instructions"
@@ -393,11 +385,11 @@ const LLMInputDataDialog = ({ open, onClose, version }: LLMInputDataDialogProps)
                   <Accordion
                     expanded={expandedPanels.includes('data-sources')}
                     onChange={handlePanelChange('data-sources')}
-                    sx={{ bgcolor: 'rgba(255,255,255,0.05)', color: 'white' }}
+                    sx={{ bgcolor: 'action.hover', color: 'text.primary' }}
                   >
-                    <AccordionSummary expandIcon={<ExpandMoreIcon sx={{ color: 'white' }} />}>
+                    <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                       <SectionHeader
-                        icon={<DataObjectIcon sx={{ color: '#89665d' }} />}
+                        icon={<DataObjectIcon color="primary" />}
                         title="Data Sources Included"
                         copiedSection={copiedSection}
                         onCopy={handleCopy}
@@ -414,12 +406,7 @@ const LLMInputDataDialog = ({ open, onClose, version }: LLMInputDataDialogProps)
                               size="small"
                               color={enabled ? 'primary' : 'default'}
                               variant={enabled ? 'filled' : 'outlined'}
-                              sx={{
-                                bgcolor: enabled ? 'rgba(137, 102, 93, 0.6)' : 'transparent',
-                                color: enabled ? 'white' : 'rgba(255,255,255,0.4)',
-                                borderColor: 'rgba(255,255,255,0.2)',
-                                textDecoration: enabled ? 'none' : 'line-through',
-                              }}
+                              sx={{ textDecoration: enabled ? 'none' : 'line-through' }}
                             />
                           );
                         })}
@@ -433,11 +420,11 @@ const LLMInputDataDialog = ({ open, onClose, version }: LLMInputDataDialogProps)
                   <Accordion
                     expanded={expandedPanels.includes('company-research')}
                     onChange={handlePanelChange('company-research')}
-                    sx={{ bgcolor: 'rgba(255,255,255,0.05)', color: 'white' }}
+                    sx={{ bgcolor: 'action.hover', color: 'text.primary' }}
                   >
-                    <AccordionSummary expandIcon={<ExpandMoreIcon sx={{ color: 'white' }} />}>
+                    <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                       <SectionHeader
-                        icon={<InsightsIcon sx={{ color: '#89665d' }} />}
+                        icon={<InsightsIcon color="primary" />}
                         title="AI Company Research"
                         copyText={JSON.stringify(job_context.companyResearch, null, 2)}
                         copyId="company-research"
@@ -449,7 +436,7 @@ const LLMInputDataDialog = ({ open, onClose, version }: LLMInputDataDialogProps)
                       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                         {/* Company Info */}
                         <Box>
-                          <Typography variant="subtitle2" sx={{ color: '#89665d', mb: 1 }}>
+                          <Typography variant="subtitle2" sx={{ color: 'primary.main', mb: 1 }}>
                             Company Analysis
                           </Typography>
                           <Box sx={{ pl: 2 }}>
@@ -470,11 +457,11 @@ const LLMInputDataDialog = ({ open, onClose, version }: LLMInputDataDialogProps)
                           </Box>
                         </Box>
 
-                        <Divider sx={{ borderColor: 'rgba(255,255,255,0.1)' }} />
+                        <Divider />
 
                         {/* Role Analysis */}
                         <Box>
-                          <Typography variant="subtitle2" sx={{ color: '#89665d', mb: 1 }}>
+                          <Typography variant="subtitle2" sx={{ color: 'primary.main', mb: 1 }}>
                             Role Analysis
                           </Typography>
                           <Box sx={{ pl: 2 }}>
@@ -495,11 +482,11 @@ const LLMInputDataDialog = ({ open, onClose, version }: LLMInputDataDialogProps)
                           </Box>
                         </Box>
 
-                        <Divider sx={{ borderColor: 'rgba(255,255,255,0.1)' }} />
+                        <Divider />
 
                         {/* Insights */}
                         <Box>
-                          <Typography variant="subtitle2" sx={{ color: '#89665d', mb: 1 }}>
+                          <Typography variant="subtitle2" sx={{ color: 'primary.main', mb: 1 }}>
                             AI Insights
                           </Typography>
                           <Box sx={{ pl: 2 }}>
@@ -525,17 +512,13 @@ const LLMInputDataDialog = ({ open, onClose, version }: LLMInputDataDialogProps)
         <Button
           onClick={copyAll}
           startIcon={copiedSection === 'all' ? <CheckIcon /> : <ContentCopyIcon />}
-          sx={{ color: copiedSection === 'all' ? 'success.main' : 'rgba(255,255,255,0.7)' }}
+          sx={{ color: copiedSection === 'all' ? 'success.main' : 'text.secondary' }}
         >
           {copiedSection === 'all' ? 'Copied!' : 'Copy All as JSON'}
         </Button>
         <Button
           onClick={onClose}
           variant="contained"
-          sx={{
-            bgcolor: '#89665d',
-            '&:hover': { bgcolor: '#6d524a' },
-          }}
         >
           Close
         </Button>

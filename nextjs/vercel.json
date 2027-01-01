@@ -1,3 +1,4 @@
 {
-  "framework": "nextjs"
+  "framework": "nextjs",
+  "crons": [{ "path": "/api/keep-alive", "schedule": "0 7 * * *" }]
 }

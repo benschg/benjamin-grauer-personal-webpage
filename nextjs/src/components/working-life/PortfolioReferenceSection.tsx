@@ -1,81 +1,40 @@
 'use client';
 
-import Link from 'next/link';
-import { Box, Typography, Button } from '@mui/material';
-import { ArrowForward } from '@mui/icons-material';
-import { motion } from 'framer-motion';
-import { SectionTitle } from '@/components/common';
+import { getImageProps } from 'next/image';
+import { Box, Typography } from '@mui/material';
+import { EnergyLink, SectionTitle } from '@/components/common';
+import CubePicture from '../home/cubes/CubePicture';
+import { chamfer, space } from '@/theme/space';
 import { portfolioReferenceSectionContent } from './content';
 
-interface PortfolioReferenceSectionProps {
-  id?: string;
-}
+// The original is a large PNG. This asks for twice the width, which fills the frame.
+const { props: picture } = getImageProps({
+  src: '/portfolio/projects/3d-animations.png',
+  alt: 'Blue, glowing particles flowing like water, from one of my 3D animations',
+  width: 540,
+  height: 310,
+});
 
-const PortfolioReferenceSection = ({ id = 'portfolio-reference' }: PortfolioReferenceSectionProps) => {
-  return (
-    <Box sx={{ py: 6 }}>
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-      >
-        <SectionTitle
-          id={id}
-          title={portfolioReferenceSectionContent.title}
-          variant="h3"
-          centered
-          sx={{ mb: 2 }}
-        />
-        <Typography
-          variant="h6"
-          sx={{
-            color: 'text.secondary',
-            mb: 4,
-            textAlign: 'center',
-            maxWidth: 700,
-            mx: 'auto',
-          }}
-        >
-          {portfolioReferenceSectionContent.subtitle}
-        </Typography>
-
-        <Box sx={{ textAlign: 'center' }}>
-          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-            <Button
-              component={Link}
-              href="/portfolio"
-              variant="contained"
-              size="large"
-              endIcon={<ArrowForward />}
-              sx={{
-                px: 4,
-                py: 1.5,
-                fontSize: '1.1rem',
-                background: 'linear-gradient(135deg, #89665d 0%, #bf9b93 100%)',
-                '&:hover': {
-                  background: 'linear-gradient(135deg, #a07a6f 0%, #d4afa6 100%)',
-                  boxShadow: '0 8px 24px rgba(137, 102, 93, 0.4)',
-                },
-              }}
-            >
-              {portfolioReferenceSectionContent.buttonText}
-            </Button>
-          </motion.div>
-          <Typography
-            variant="body2"
-            sx={{
-              mt: 2,
-              color: 'text.secondary',
-              fontStyle: 'italic',
-            }}
-          >
-            {portfolioReferenceSectionContent.tagline}
-          </Typography>
-        </Box>
-      </motion.div>
+const PortfolioReferenceSection = ({ id = 'portfolio-reference' }: { id?: string }) => (
+  <Box
+    component="section"
+    id={id}
+    sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '5fr 7fr' }, columnGap: 7, rowGap: 4, alignItems: 'center' }}
+  >
+    <Box>
+      <SectionTitle id={id} title={portfolioReferenceSectionContent.title} sx={{ mb: 2 }} />
+      <Typography sx={{ color: space.textSoft, fontSize: '1.05rem', lineHeight: 1.7, mb: 3 }}>
+        {portfolioReferenceSectionContent.subtitle}
+      </Typography>
+      <EnergyLink href="/portfolio">{portfolioReferenceSectionContent.buttonText}</EnergyLink>
+      <Typography variant="body2" sx={{ mt: 2, color: space.textSoft }}>
+        {portfolioReferenceSectionContent.tagline}
+      </Typography>
     </Box>
-  );
-};
+    <Box sx={{ height: { xs: 230, sm: 360 }, clipPath: chamfer(22) }}>
+      <CubePicture src={picture.src} alt={picture.alt} />
+    </Box>
+  </Box>
+);
 
 export default PortfolioReferenceSection;

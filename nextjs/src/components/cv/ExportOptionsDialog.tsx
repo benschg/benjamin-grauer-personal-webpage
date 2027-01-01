@@ -17,6 +17,7 @@ import {
 import DownloadIcon from '@mui/icons-material/Download';
 import CloseIcon from '@mui/icons-material/Close';
 import ExportOptionsContent from './ExportOptionsContent';
+import { space } from '@/theme/space';
 
 interface ExportOptionsDialogProps {
   open: boolean;
@@ -46,12 +47,12 @@ const ExportOptionsDialog = ({ open, onClose, onConfirm, isDownloading, headerHe
       <CircularProgress
         size={60}
         thickness={4}
-        sx={{ color: '#89665d' }}
+        sx={{ color: 'primary.main' }}
       />
       <Typography
         variant="h6"
         sx={{
-          color: 'white',
+          color: 'text.primary',
           fontFamily: 'Orbitron',
           letterSpacing: '0.1em',
         }}
@@ -60,7 +61,7 @@ const ExportOptionsDialog = ({ open, onClose, onConfirm, isDownloading, headerHe
       </Typography>
       <Typography
         variant="body2"
-        sx={{ color: 'rgba(255,255,255,0.6)' }}
+        sx={{ color: 'text.secondary' }}
       >
         This may take a few seconds
       </Typography>
@@ -79,8 +80,8 @@ const ExportOptionsDialog = ({ open, onClose, onConfirm, isDownloading, headerHe
           right: 0,
           height: `calc(100vh - ${headerHeight}px)`,
           width: EXPORT_PANEL_WIDTH,
-          bgcolor: '#343a40',
-          color: 'white',
+          bgcolor: 'background.paper',
+          color: 'text.primary',
           zIndex: 99, // Below the header (100)
           display: 'flex',
           flexDirection: 'column',
@@ -97,7 +98,7 @@ const ExportOptionsDialog = ({ open, onClose, onConfirm, isDownloading, headerHe
             alignItems: 'center',
             justifyContent: 'space-between',
             p: 2,
-            borderBottom: '1px solid rgba(255,255,255,0.1)',
+            borderBottom: `1px solid ${space.line}`,
           }}
         >
           <Typography
@@ -106,7 +107,7 @@ const ExportOptionsDialog = ({ open, onClose, onConfirm, isDownloading, headerHe
           >
             Export PDF
           </Typography>
-          <IconButton onClick={onClose} sx={{ color: 'rgba(255,255,255,0.7)' }} size="small">
+          <IconButton onClick={onClose} sx={{ color: 'text.secondary' }} size="small">
             <CloseIcon />
           </IconButton>
         </Box>
@@ -121,7 +122,7 @@ const ExportOptionsDialog = ({ open, onClose, onConfirm, isDownloading, headerHe
           sx={{
             p: 2,
             pr: 3,
-            borderTop: '1px solid rgba(255,255,255,0.1)',
+            borderTop: `1px solid ${space.line}`,
             display: 'flex',
             gap: 1,
           }}
@@ -129,7 +130,7 @@ const ExportOptionsDialog = ({ open, onClose, onConfirm, isDownloading, headerHe
           <Button
             onClick={onClose}
             fullWidth
-            sx={{ color: 'rgba(255,255,255,0.7)' }}
+            sx={{ color: 'text.secondary' }}
           >
             Cancel
           </Button>
@@ -139,10 +140,6 @@ const ExportOptionsDialog = ({ open, onClose, onConfirm, isDownloading, headerHe
             fullWidth
             startIcon={isDownloading ? <CircularProgress size={16} color="inherit" /> : <DownloadIcon />}
             disabled={isDownloading}
-            sx={{
-              bgcolor: '#89665d',
-              '&:hover': { bgcolor: '#6d524a' },
-            }}
           >
             {isDownloading ? 'Generating...' : 'Download'}
           </Button>
@@ -164,12 +161,6 @@ const ExportOptionsDialog = ({ open, onClose, onConfirm, isDownloading, headerHe
       sx={{
         zIndex: 10000,
       }}
-      PaperProps={{
-        sx: {
-          bgcolor: '#343a40',
-          color: 'white',
-        },
-      }}
     >
       <DialogTitle sx={{ fontFamily: 'Orbitron', letterSpacing: '0.05em' }}>
         Export CV as PDF
@@ -180,7 +171,7 @@ const ExportOptionsDialog = ({ open, onClose, onConfirm, isDownloading, headerHe
       <DialogActions sx={{ px: 3, pb: 2 }}>
         <Button
           onClick={onClose}
-          sx={{ color: 'rgba(255,255,255,0.7)' }}
+          sx={{ color: 'text.secondary' }}
         >
           Cancel
         </Button>
@@ -189,10 +180,6 @@ const ExportOptionsDialog = ({ open, onClose, onConfirm, isDownloading, headerHe
           variant="contained"
           startIcon={isDownloading ? <CircularProgress size={16} color="inherit" /> : <DownloadIcon />}
           disabled={isDownloading}
-          sx={{
-            bgcolor: '#89665d',
-            '&:hover': { bgcolor: '#6d524a' },
-          }}
         >
           {isDownloading ? 'Generating...' : 'Download PDF'}
         </Button>

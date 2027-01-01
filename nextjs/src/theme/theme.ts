@@ -1,6 +1,7 @@
 'use client';
 
 import { createTheme } from '@mui/material/styles';
+import { chamfer, space } from './space';
 
 declare module '@mui/material/styles' {
   interface Theme {
@@ -16,22 +17,34 @@ declare module '@mui/material/styles' {
   }
 }
 
+/** Surfaces that float above the page. */
+const floating = {
+  backgroundColor: space.hull,
+  backgroundImage: 'none',
+  border: `1px solid ${space.line}`,
+};
+
 const theme = createTheme({
   palette: {
     mode: 'dark',
     primary: {
-      main: '#89665d', // Accent brown
-      dark: '#6b4e47',
-      light: '#a07569',
+      main: space.ember,
+      dark: '#e06a2c',
+      light: '#ffb08a',
+      contrastText: space.void,
     },
     background: {
-      default: '#343A40', // Dark background
-      paper: '#3d4349',
+      default: space.void,
+      paper: space.hull,
     },
     text: {
-      primary: '#ffffff',
-      secondary: 'rgba(255, 255, 255, 0.9)',
+      primary: space.text,
+      secondary: space.textSoft,
     },
+    divider: space.line,
+  },
+  shape: {
+    borderRadius: 0,
   },
   typography: {
     fontFamily: '"Quicksand", sans-serif',
@@ -92,32 +105,79 @@ const theme = createTheme({
     MuiButton: {
       styleOverrides: {
         root: {
-          borderRadius: '4px',
-          padding: '0.8rem 1.5rem',
-          transition: 'all 0.3s ease',
-          '&:hover': {
-            transform: 'translateY(-2px)',
-          },
+          padding: '0.7rem 1.4rem',
+          transition: 'background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease',
         },
+        contained: {
+          clipPath: chamfer(10),
+          boxShadow: 'none',
+        },
+        // Like the energy buttons: brown, and glowing once they are pointed at.
+        containedPrimary: {
+          backgroundColor: space.clay,
+          color: space.text,
+          '&:hover': { backgroundColor: space.ember, color: space.void },
+        },
+      },
+    },
+    MuiFab: {
+      styleOverrides: {
+        root: {
+          borderRadius: 0,
+          clipPath: chamfer(10),
+          boxShadow: 'none',
+          backgroundColor: space.clay,
+          color: space.text,
+          '&:hover': { backgroundColor: space.ember, color: space.void },
+        },
+      },
+    },
+    MuiToggleButton: {
+      styleOverrides: {
+        root: {
+          borderColor: space.line,
+          color: space.textSoft,
+          '&.Mui-selected, &.Mui-selected:hover': { backgroundColor: space.ember, color: space.void },
+        },
+      },
+    },
+    MuiPaper: {
+      styleOverrides: {
+        // Without the lighter shade that the dark mode adds.
+        root: { backgroundImage: 'none' },
       },
     },
     MuiCard: {
       styleOverrides: {
-        root: {
-          backgroundColor: 'rgba(255, 255, 255, 0.05)',
-          border: '1px solid rgba(255, 255, 255, 0.1)',
-          transition: 'all 0.3s ease',
-          '&:hover': {
-            transform: 'translateY(-5px)',
-            backgroundColor: 'rgba(255, 255, 255, 0.08)',
-          },
-        },
+        root: { border: `1px solid ${space.line}` },
+      },
+    },
+    MuiDialog: {
+      styleOverrides: {
+        paper: { ...floating, clipPath: chamfer(18) },
+      },
+    },
+    MuiPopover: {
+      styleOverrides: {
+        paper: floating,
+      },
+    },
+    MuiTooltip: {
+      styleOverrides: {
+        tooltip: { ...floating, color: space.text, fontSize: '0.8rem' },
+        arrow: { color: space.hull },
+      },
+    },
+    MuiOutlinedInput: {
+      styleOverrides: {
+        notchedOutline: { borderColor: space.line },
       },
     },
     MuiAppBar: {
       styleOverrides: {
         root: {
-          backgroundColor: '#89665d',
+          backgroundColor: space.void,
+          backgroundImage: 'none',
         },
       },
     },

@@ -32,7 +32,7 @@ nextjs/
 │   │       ├── generate-cv/
 │   │       └── generate-pdf/
 │   ├── components/
-│   │   ├── common/          # Shared components (Header, Footer, Timeline)
+│   │   ├── common/          # Shared components (Header, Footer, PageHero, CubeTitle)
 │   │   ├── cv/              # CV generation components
 │   │   ├── home/            # Homepage components
 │   │   ├── navigation/      # Navigation components
@@ -103,10 +103,14 @@ nextjs/
 - Photo galleries
 
 ## Theme Configuration
-Custom MUI theme at `nextjs/src/theme/theme.ts`:
-- Dark mode with #343A40 background
-- Primary color: #89665d (brown accent)
+Colors are defined in `nextjs/src/theme/space.ts`, the custom MUI theme at `nextjs/src/theme/theme.ts` is built from them:
+- Dark "space" look: warm black #0d0807 (`void`), panels #1b1210 (`hull`), thin lines (`line`)
+- Primary color: #ff8a4c (`ember`) for links, icons and selected items
+- #89665d (`clay`) only for resting buttons and shapes, it is too dark for text
 - Typography: Orbitron for headings, Quicksand for body text
+- Chamfered corners (`chamfer()`) instead of round ones, and rows divided by lines instead of cards
+- Building blocks for pages are in `components/common`: `PageHero`, `CubeTitle`, `SideSection`, `Facts`, `FilterBar`, `EnergyLink`
+- The CV has its own colors in `components/cv/styles/cv.css`. The PDF routes repeat the dark ones
 
 ## Environment Variables
 Required environment variables (set in Vercel dashboard):

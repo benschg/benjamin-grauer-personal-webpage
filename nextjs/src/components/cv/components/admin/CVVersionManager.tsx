@@ -97,7 +97,7 @@ const CVVersionManager = () => {
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0, overflow: 'hidden' }}>
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 2, flexShrink: 0 }}>
+      <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 2, mb: 2, flexShrink: 0 }}>
         <Typography variant="h6" sx={{ flexShrink: 0 }}>
           Saved Versions
         </Typography>
@@ -106,7 +106,7 @@ const CVVersionManager = () => {
           placeholder="Search versions..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          sx={{ flex: 1 }}
+          sx={{ flex: '1 1 180px' }}
           InputProps={{
             startAdornment: (
               <InputAdornment position="start">

@@ -185,7 +185,7 @@ const ReferencesManager = () => {
   }
 
   const renderForm = () => (
-    <Card sx={{ mb: 2, bgcolor: 'rgba(255,255,255,0.05)' }}>
+    <Card sx={{ mb: 2, bgcolor: 'action.hover' }}>
       <CardContent>
         <Typography variant="subtitle1" sx={{ mb: 2, fontWeight: 600 }}>
           {isAdding ? 'Add New Reference' : 'Edit Reference'}
@@ -257,7 +257,7 @@ const ReferencesManager = () => {
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden' }}>
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
+      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
         <Typography variant="h6">Professional References</Typography>
         <Button
           variant="contained"
@@ -289,7 +289,7 @@ const ReferencesManager = () => {
               <Card
                 key={ref.id}
                 sx={{
-                  bgcolor: ref.is_active ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.01)',
+                  bgcolor: ref.is_active ? 'action.hover' : 'transparent',
                   opacity: ref.is_active ? 1 : 0.6,
                   border: editingId === ref.id ? '1px solid' : '1px solid transparent',
                   borderColor: editingId === ref.id ? 'primary.main' : 'transparent',

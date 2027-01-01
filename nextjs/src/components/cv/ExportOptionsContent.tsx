@@ -61,7 +61,7 @@ const ExportOptionsContent = ({ showDescription = true }: ExportOptionsContentPr
   return (
     <>
       {showDescription && (
-        <Typography variant="body2" sx={{ mb: 2, color: 'rgba(255,255,255,0.7)' }}>
+        <Typography variant="body2" sx={{ mb: 2, color: 'text.secondary' }}>
           Configure your PDF export settings:
         </Typography>
       )}
@@ -70,15 +70,14 @@ const ExportOptionsContent = ({ showDescription = true }: ExportOptionsContentPr
         <ListItem sx={{ py: 1.5, px: 0 }}>
           <ListItemIcon sx={{ minWidth: 40 }}>
             {theme === 'dark' ? (
-              <DarkModeIcon sx={{ color: 'white' }} />
+              <DarkModeIcon />
             ) : (
-              <LightModeIcon sx={{ color: 'white' }} />
+              <LightModeIcon />
             )}
           </ListItemIcon>
           <ListItemText
             primary="Theme"
             secondary={theme === 'dark' ? 'Dark mode' : 'Light mode (print)'}
-            secondaryTypographyProps={{ sx: { color: 'rgba(255,255,255,0.7)' } }}
           />
           <ListItemSecondaryAction sx={{ right: 0 }}>
             <ToggleButtonGroup
@@ -86,16 +85,6 @@ const ExportOptionsContent = ({ showDescription = true }: ExportOptionsContentPr
               exclusive
               onChange={(_, newTheme) => newTheme && setTheme(newTheme)}
               size="small"
-              sx={{
-                '& .MuiToggleButton-root': {
-                  color: 'rgba(255,255,255,0.5)',
-                  borderColor: 'rgba(255,255,255,0.2)',
-                  '&.Mui-selected': {
-                    color: 'white',
-                    bgcolor: 'rgba(137, 102, 93, 0.3)',
-                  },
-                },
-              }}
             >
               <ToggleButton value="light" aria-label="light mode">
                 <LightModeIcon fontSize="small" />
@@ -106,39 +95,30 @@ const ExportOptionsContent = ({ showDescription = true }: ExportOptionsContentPr
             </ToggleButtonGroup>
           </ListItemSecondaryAction>
         </ListItem>
-        <Divider sx={{ borderColor: 'rgba(255,255,255,0.1)' }} />
+        <Divider />
 
         {/* Photo Toggle */}
         <ListItem sx={{ py: 1.5, px: 0 }}>
           <ListItemIcon sx={{ minWidth: 40 }}>
             {showPhoto ? (
-              <PersonIcon sx={{ color: 'white' }} />
+              <PersonIcon />
             ) : (
-              <PersonOffIcon sx={{ color: 'rgba(255,255,255,0.4)' }} />
+              <PersonOffIcon color="disabled" />
             )}
           </ListItemIcon>
           <ListItemText
             primary="Photo"
             secondary={showPhoto ? 'Included in CV' : 'Hidden from CV'}
-            secondaryTypographyProps={{ sx: { color: 'rgba(255,255,255,0.7)' } }}
           />
           <ListItemSecondaryAction sx={{ right: 0 }}>
             <Switch
               edge="end"
               checked={showPhoto}
               onChange={(_, checked) => setShowPhoto(checked)}
-              sx={{
-                '& .MuiSwitch-switchBase.Mui-checked': {
-                  color: '#89665d',
-                },
-                '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': {
-                  backgroundColor: '#89665d',
-                },
-              }}
             />
           </ListItemSecondaryAction>
         </ListItem>
-        <Divider sx={{ borderColor: 'rgba(255,255,255,0.1)' }} />
+        <Divider />
 
         {/* Contact Details - only show if logged in */}
         {canShowPrivateInfo ? (
@@ -147,16 +127,16 @@ const ExportOptionsContent = ({ showDescription = true }: ExportOptionsContentPr
               <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1, mb: 1 }}>
                 <Box sx={{ minWidth: 40, display: 'flex', justifyContent: 'center', pt: 0.5 }}>
                   {privacyLevel === 'none' ? (
-                    <LockIcon sx={{ color: 'rgba(255,255,255,0.4)' }} />
+                    <LockIcon color="disabled" />
                   ) : privacyLevel === 'personal' ? (
-                    <LockOpenIcon sx={{ color: 'white' }} />
+                    <LockOpenIcon />
                   ) : (
-                    <SecurityIcon sx={{ color: '#89665d' }} />
+                    <SecurityIcon color="primary" />
                   )}
                 </Box>
                 <Box sx={{ flex: 1 }}>
                   <Typography variant="body1">Contact Details</Typography>
-                  <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.7)' }}>
+                  <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                     {getPrivacyDescription()}
                   </Typography>
                 </Box>
@@ -167,17 +147,7 @@ const ExportOptionsContent = ({ showDescription = true }: ExportOptionsContentPr
                   exclusive
                   onChange={(_, newLevel) => newLevel && setPrivacyLevel(newLevel)}
                   size="small"
-                  sx={{
-                    '& .MuiToggleButton-root': {
-                      color: 'rgba(255,255,255,0.5)',
-                      borderColor: 'rgba(255,255,255,0.2)',
-                      px: 1,
-                      '&.Mui-selected': {
-                        color: 'white',
-                        bgcolor: 'rgba(137, 102, 93, 0.3)',
-                      },
-                    },
-                  }}
+                  sx={{ '& .MuiToggleButton-root': { px: 1 } }}
                 >
                   <ToggleButton value="none" aria-label="hidden">
                     <LockIcon fontSize="small" />
@@ -194,12 +164,6 @@ const ExportOptionsContent = ({ showDescription = true }: ExportOptionsContentPr
                         value="full"
                         aria-label="full"
                         disabled={!canShowReferenceInfo}
-                        sx={{
-                          '&.Mui-disabled': {
-                            color: 'rgba(255,255,255,0.2)',
-                            borderColor: 'rgba(255,255,255,0.1)',
-                          },
-                        }}
                       >
                         <SecurityIcon fontSize="small" />
                       </ToggleButton>
@@ -208,21 +172,20 @@ const ExportOptionsContent = ({ showDescription = true }: ExportOptionsContentPr
                 </ToggleButtonGroup>
               </Box>
             </Box>
-            <Divider sx={{ borderColor: 'rgba(255,255,255,0.1)' }} />
+            <Divider />
           </>
         ) : (
           <>
             <ListItem sx={{ py: 1.5, opacity: 0.5, px: 0 }}>
               <ListItemIcon sx={{ minWidth: 40 }}>
-                <LockIcon sx={{ color: 'rgba(255,255,255,0.4)' }} />
+                <LockIcon color="disabled" />
               </ListItemIcon>
               <ListItemText
                 primary="Contact Details"
                 secondary="Login required to include contact info"
-                secondaryTypographyProps={{ sx: { color: 'rgba(255,255,255,0.5)' } }}
               />
             </ListItem>
-            <Divider sx={{ borderColor: 'rgba(255,255,255,0.1)' }} />
+            <Divider />
           </>
         )}
 
@@ -230,61 +193,44 @@ const ExportOptionsContent = ({ showDescription = true }: ExportOptionsContentPr
         <ListItem sx={{ py: 1.5, px: 0 }}>
           <ListItemIcon sx={{ minWidth: 40 }}>
             {showExperience ? (
-              <WorkHistoryIcon sx={{ color: 'white' }} />
+              <WorkHistoryIcon />
             ) : (
-              <WorkOffIcon sx={{ color: 'rgba(255,255,255,0.4)' }} />
+              <WorkOffIcon color="disabled" />
             )}
           </ListItemIcon>
           <ListItemText
             primary="Detailed Experience"
             secondary={showExperience ? 'Extended job descriptions included' : 'Summary only (shorter CV)'}
-            secondaryTypographyProps={{ sx: { color: 'rgba(255,255,255,0.7)' } }}
           />
           <ListItemSecondaryAction sx={{ right: 0 }}>
             <Switch
               edge="end"
               checked={showExperience}
               onChange={(_, checked) => setShowExperience(checked)}
-              sx={{
-                '& .MuiSwitch-switchBase.Mui-checked': {
-                  color: '#89665d',
-                },
-                '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': {
-                  backgroundColor: '#89665d',
-                },
-              }}
             />
           </ListItemSecondaryAction>
         </ListItem>
-        <Divider sx={{ borderColor: 'rgba(255,255,255,0.1)' }} />
+        <Divider />
 
         {/* Attachments Toggle */}
         <ListItem sx={{ py: 1.5, px: 0 }}>
           <ListItemIcon sx={{ minWidth: 40 }}>
             {showAttachments ? (
-              <AttachFileIcon sx={{ color: 'white' }} />
+              <AttachFileIcon />
             ) : (
-              <AttachFileOffIcon sx={{ color: 'rgba(255,255,255,0.4)' }} />
+              <AttachFileOffIcon color="disabled" />
             )}
           </ListItemIcon>
           <ListItemText
             primary="Attachments"
             secondary={showAttachments ? 'References & Certificates\nPDFs appended' : 'CV only (no attachments)'}
-            secondaryTypographyProps={{ sx: { color: 'rgba(255,255,255,0.7)', whiteSpace: 'pre-line' } }}
+            secondaryTypographyProps={{ sx: { whiteSpace: 'pre-line' } }}
           />
           <ListItemSecondaryAction sx={{ right: 0 }}>
             <Switch
               edge="end"
               checked={showAttachments}
               onChange={(_, checked) => setShowAttachments(checked)}
-              sx={{
-                '& .MuiSwitch-switchBase.Mui-checked': {
-                  color: '#89665d',
-                },
-                '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': {
-                  backgroundColor: '#89665d',
-                },
-              }}
             />
           </ListItemSecondaryAction>
         </ListItem>
@@ -295,13 +241,13 @@ const ExportOptionsContent = ({ showDescription = true }: ExportOptionsContentPr
             <Typography variant="body2" sx={{ fontWeight: 500, mb: 0.5 }}>
               Attached Documents
             </Typography>
-            <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.5)', display: 'block', mb: 1.5 }}>
+            <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mb: 1.5 }}>
               These documents will be appended to the PDF when downloading.
             </Typography>
           </Box>
           {/* References */}
           <Box>
-            <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.5)', mb: 0.5, display: 'block' }}>
+            <Typography variant="caption" sx={{ color: 'text.secondary', mb: 0.5, display: 'block' }}>
               References
             </Typography>
             <Box sx={{ display: 'flex', gap: 1 }}>
@@ -312,16 +258,7 @@ const ExportOptionsContent = ({ showDescription = true }: ExportOptionsContentPr
                 target="_blank"
                 rel="noopener noreferrer"
                 startIcon={<OpenInNewIcon />}
-                sx={{
-                  flex: 1,
-                  color: 'rgba(255,255,255,0.7)',
-                  borderColor: 'rgba(255,255,255,0.2)',
-                  fontSize: '0.75rem',
-                  '&:hover': {
-                    borderColor: 'rgba(255,255,255,0.4)',
-                    bgcolor: 'rgba(255,255,255,0.05)',
-                  },
-                }}
+                sx={{ flex: 1, fontSize: '0.75rem' }}
               >
                 View
               </Button>
@@ -331,16 +268,7 @@ const ExportOptionsContent = ({ showDescription = true }: ExportOptionsContentPr
                 href={REFERENCES_PDF_PATH}
                 download="Benjamin_Grauer_References.pdf"
                 startIcon={<DownloadIcon />}
-                sx={{
-                  flex: 1,
-                  color: 'rgba(255,255,255,0.7)',
-                  borderColor: 'rgba(255,255,255,0.2)',
-                  fontSize: '0.75rem',
-                  '&:hover': {
-                    borderColor: 'rgba(255,255,255,0.4)',
-                    bgcolor: 'rgba(255,255,255,0.05)',
-                  },
-                }}
+                sx={{ flex: 1, fontSize: '0.75rem' }}
               >
                 Download
               </Button>
@@ -348,7 +276,7 @@ const ExportOptionsContent = ({ showDescription = true }: ExportOptionsContentPr
           </Box>
           {/* Certificates */}
           <Box>
-            <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.5)', mb: 0.5, display: 'block' }}>
+            <Typography variant="caption" sx={{ color: 'text.secondary', mb: 0.5, display: 'block' }}>
               Certificates
             </Typography>
             <Box sx={{ display: 'flex', gap: 1 }}>
@@ -359,16 +287,7 @@ const ExportOptionsContent = ({ showDescription = true }: ExportOptionsContentPr
                 target="_blank"
                 rel="noopener noreferrer"
                 startIcon={<OpenInNewIcon />}
-                sx={{
-                  flex: 1,
-                  color: 'rgba(255,255,255,0.7)',
-                  borderColor: 'rgba(255,255,255,0.2)',
-                  fontSize: '0.75rem',
-                  '&:hover': {
-                    borderColor: 'rgba(255,255,255,0.4)',
-                    bgcolor: 'rgba(255,255,255,0.05)',
-                  },
-                }}
+                sx={{ flex: 1, fontSize: '0.75rem' }}
               >
                 View
               </Button>
@@ -378,16 +297,7 @@ const ExportOptionsContent = ({ showDescription = true }: ExportOptionsContentPr
                 href={CERTIFICATES_PDF_PATH}
                 download="Benjamin_Grauer_Certificates.pdf"
                 startIcon={<DownloadIcon />}
-                sx={{
-                  flex: 1,
-                  color: 'rgba(255,255,255,0.7)',
-                  borderColor: 'rgba(255,255,255,0.2)',
-                  fontSize: '0.75rem',
-                  '&:hover': {
-                    borderColor: 'rgba(255,255,255,0.4)',
-                    bgcolor: 'rgba(255,255,255,0.05)',
-                  },
-                }}
+                sx={{ flex: 1, fontSize: '0.75rem' }}
               >
                 Download
               </Button>

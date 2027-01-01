@@ -1,12 +1,12 @@
 'use client';
 
-import { Box, Typography, IconButton } from '@mui/material';
-import { motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight } from '@mui/icons-material';
-import { useState, useEffect, useCallback } from 'react';
-import { SectionTitle } from '@/components/common';
-import RecommendationCard from './RecommendationCard';
-import { recommendations, recommendationsSectionContent, Recommendation } from './content';
+import { useEffect, useState } from 'react';
+import { Box, IconButton, Typography } from '@mui/material';
+import { ChevronLeft, ChevronRight, LinkedIn } from '@mui/icons-material';
+import { ExternalEnergyLink, SectionTitle } from '@/components/common';
+import { space } from '@/theme/space';
+import { recommendations, recommendationsSectionContent, type Recommendation } from './content';
+import { plainButton } from '../common/styles';
 
 // Fisher-Yates shuffle helper
 function shuffleArray<T>(array: T[]): T[] {
@@ -18,233 +18,151 @@ function shuffleArray<T>(array: T[]): T[] {
   return shuffled;
 }
 
-interface RecommendationsSectionProps {
-  id?: string;
-}
+/** Longer texts are cut off at first. */
+const LONG_TEXT = 420;
 
-const RecommendationsSection = ({ id = 'recommendations' }: RecommendationsSectionProps) => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [itemsPerPage, setItemsPerPage] = useState(3);
-  // Start with original order (matches server), shuffle after hydration
-  const [shuffledRecommendations, setShuffledRecommendations] =
-    useState<Recommendation[]>(recommendations);
-
-  // Shuffle after hydration to avoid mismatch
-  useEffect(() => {
-    // Use requestAnimationFrame to defer the state update and satisfy the linter
-    const rafId = requestAnimationFrame(() => {
-      setShuffledRecommendations(shuffleArray(recommendations));
-    });
-    return () => cancelAnimationFrame(rafId);
-  }, []);
-
-  const totalPages = Math.ceil(shuffledRecommendations.length / itemsPerPage);
-  const startIndex = currentIndex * itemsPerPage;
-  const visibleRecommendations = shuffledRecommendations.slice(
-    startIndex,
-    startIndex + itemsPerPage
-  );
-
-  const handlePrev = useCallback(() => {
-    setCurrentIndex((prev) => (prev > 0 ? prev - 1 : totalPages - 1));
-  }, [totalPages]);
-
-  const handleNext = useCallback(() => {
-    setCurrentIndex((prev) => (prev < totalPages - 1 ? prev + 1 : 0));
-  }, [totalPages]);
-
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth < 900) {
-        setItemsPerPage(1);
-      } else if (window.innerWidth < 1400) {
-        setItemsPerPage(2);
-      } else {
-        setItemsPerPage(3);
-      }
-    };
-
-    const handleKeyPress = (event: KeyboardEvent) => {
-      if (event.key === 'ArrowLeft') {
-        handlePrev();
-      } else if (event.key === 'ArrowRight') {
-        handleNext();
-      }
-    };
-
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    window.addEventListener('keydown', handleKeyPress);
-
-    return () => {
-      window.removeEventListener('resize', handleResize);
-      window.removeEventListener('keydown', handleKeyPress);
-    };
-  }, [handlePrev, handleNext]);
+const Quote = ({ recommendation }: { recommendation: Recommendation }) => {
+  const [open, setOpen] = useState(false);
+  const textId = `recommendation-${recommendation.id}`;
+  const { highlightText, recommendationText, recommenderName, recommenderTitle, recommenderCompany } = recommendation;
+  const long = recommendationText.length > LONG_TEXT;
 
   return (
-    <Box sx={{ py: 4 }}>
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-      >
-        <Box sx={{ textAlign: 'center', mb: 4 }}>
-          <SectionTitle
-            id={id}
-            title={recommendationsSectionContent.title}
-            variant="h3"
-            centered
-            sx={{ fontSize: { xs: '1.8rem', md: '2.5rem' }, mb: 2 }}
-          />
-          <Typography
-            variant="h6"
-            sx={{
-              color: 'text.secondary',
-              maxWidth: '600px',
-              mx: 'auto',
-              lineHeight: 1.6,
-            }}
-          >
-            {recommendationsSectionContent.subtitle}
-          </Typography>
-        </Box>
-
-        <Box
+    <Box component="figure">
+      <Box component="blockquote">
+        <Typography
           sx={{
-            position: 'relative',
-            overflow: 'visible',
-            pt: 3,
-            display: 'flex',
-            alignItems: 'center',
-            gap: 2,
+            fontSize: { xs: '1.6rem', md: '2.4rem' },
+            fontWeight: 600,
+            lineHeight: 1.22,
+            color: space.text,
+            textWrap: 'balance',
+            minHeight: { md: '2.44em' },
           }}
         >
-          <IconButton
-            onClick={handlePrev}
-            sx={{
-              backgroundColor: 'primary.main',
-              color: 'white',
-              '&:hover': {
-                backgroundColor: 'primary.dark',
-              },
-              width: { xs: 36, sm: 48 },
-              height: { xs: 36, sm: 48 },
-              flexShrink: 0,
-            }}
-          >
-            <ChevronLeft />
-          </IconButton>
-
-          <Box sx={{ flexGrow: 1 }}>
-            <motion.div
-              key={currentIndex}
-              initial={{ opacity: 0, x: 50 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -50 }}
-              transition={{ duration: 0.5 }}
-              style={{
-                display: 'grid',
-                gridTemplateColumns: `repeat(${itemsPerPage}, 1fr)`,
-                gap: '24px',
-                alignItems: 'stretch',
-              }}
-            >
-              {visibleRecommendations.map((recommendation, index) => (
-                <RecommendationCard
-                  key={recommendation.id}
-                  recommendation={recommendation}
-                  index={index}
-                />
-              ))}
-            </motion.div>
-          </Box>
-
-          <IconButton
-            onClick={handleNext}
-            sx={{
-              backgroundColor: 'primary.main',
-              color: 'white',
-              '&:hover': {
-                backgroundColor: 'primary.dark',
-              },
-              width: { xs: 36, sm: 48 },
-              height: { xs: 36, sm: 48 },
-              flexShrink: 0,
-            }}
-          >
-            <ChevronRight />
-          </IconButton>
-        </Box>
-
-        <Box
+          “{highlightText}”
+        </Typography>
+        <Typography
+          id={textId}
           sx={{
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            gap: 1,
             mt: 3,
+            maxWidth: '66ch',
+            lineHeight: 1.7,
+            color: space.textSoft,
+            ...(long && !open && { display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 6, overflow: 'hidden' }),
           }}
         >
-          {Array.from({ length: totalPages }).map((_, index) => (
-            <Box
-              key={index}
-              onClick={() => setCurrentIndex(index)}
-              sx={{
-                width: currentIndex === index ? 32 : 8,
-                height: 8,
-                borderRadius: 4,
-                backgroundColor: currentIndex === index ? 'primary.main' : 'rgba(137, 102, 93, 0.3)',
-                cursor: 'pointer',
-                transition: 'all 0.3s ease',
-                '&:hover': {
-                  backgroundColor: currentIndex === index ? 'primary.main' : 'rgba(137, 102, 93, 0.5)',
-                },
-              }}
-            />
-          ))}
+          {recommendationText}
+        </Typography>
+      </Box>
+      {long && (
+        <Box
+          component="button"
+          type="button"
+          aria-expanded={open}
+          aria-controls={textId}
+          onClick={() => setOpen(!open)}
+          sx={{ ...plainButton, mt: 1, py: 1, fontWeight: 700, color: space.ember, '&:hover': { color: space.text } }}
+        >
+          {open ? 'Show less' : 'Read all of it'}
         </Box>
-
-        <Box sx={{ textAlign: 'center', mt: 2 }}>
-          <Typography
-            variant="body2"
-            sx={{
-              color: 'text.secondary',
-              fontSize: '0.875rem',
-            }}
-          >
-            {recommendationsSectionContent.pagination(currentIndex + 1, totalPages, shuffledRecommendations.length)}
-          </Typography>
-        </Box>
-
-        <Box sx={{ textAlign: 'center', mt: 4 }}>
-          <Typography
-            variant="body1"
-            sx={{
-              color: 'text.secondary',
-              fontStyle: 'italic',
-            }}
-          >
-            {recommendationsSectionContent.cta.text}{' '}
+      )}
+      <Box component="figcaption" sx={{ mt: 2 }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+          <Typography sx={{ fontWeight: 700, fontSize: '1.1rem', color: space.text }}>{recommenderName}</Typography>
+          {recommendation.linkedInUrl && (
             <Box
               component="a"
-              href={recommendationsSectionContent.cta.linkUrl}
+              href={recommendation.linkedInUrl}
               target="_blank"
               rel="noopener noreferrer"
-              sx={{
-                color: 'primary.main',
-                textDecoration: 'none',
-                fontWeight: 600,
-                '&:hover': {
-                  textDecoration: 'underline',
-                },
-              }}
+              aria-label={`${recommenderName} on LinkedIn`}
+              sx={{ display: 'flex', color: space.ember, '&:hover': { color: space.text } }}
             >
-              {recommendationsSectionContent.cta.linkText}
+              <LinkedIn fontSize="small" />
             </Box>
-          </Typography>
+          )}
         </Box>
-      </motion.div>
+        <Typography sx={{ color: space.textSoft }}>
+          {recommenderTitle}, {recommenderCompany}
+        </Typography>
+        <Typography variant="body2" sx={{ color: space.textSoft }}>
+          {recommendation.relationship}, {recommendation.date}
+        </Typography>
+      </Box>
+    </Box>
+  );
+};
+
+const RecommendationsSection = ({ id = 'recommendations' }: { id?: string }) => {
+  // Start with original order (matches server), shuffle after hydration
+  const [people, setPeople] = useState<Recommendation[]>(recommendations);
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setPeople(shuffleArray(recommendations)));
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  const move = (by: number) => setIndex((index + by + people.length) % people.length);
+  const { title, subtitle, cta } = recommendationsSectionContent;
+  const arrow = { color: space.ember, border: `1px solid ${space.line}`, borderRadius: 0, '&:hover': { backgroundColor: space.hull } };
+
+  return (
+    <Box component="section" id={id}>
+      <SectionTitle id={id} title={title} sx={{ mb: 1.5 }} />
+      <Typography sx={{ color: space.textSoft, fontSize: '1.05rem', mb: { xs: 3, md: 5 } }}>{subtitle}</Typography>
+
+      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 280px' }, columnGap: 8, alignItems: 'start' }}>
+        <Box
+          onKeyDown={(event) => {
+            if (event.key === 'ArrowLeft') move(-1);
+            if (event.key === 'ArrowRight') move(1);
+          }}
+        >
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 3 }}>
+            <IconButton aria-label="Previous recommendation" onClick={() => move(-1)} sx={arrow}>
+              <ChevronLeft />
+            </IconButton>
+            <IconButton aria-label="Next recommendation" onClick={() => move(1)} sx={arrow}>
+              <ChevronRight />
+            </IconButton>
+            <Typography aria-live="polite" sx={{ color: space.textSoft }}>
+              {index + 1} of {people.length}
+            </Typography>
+          </Box>
+          <Quote key={people[index].id} recommendation={people[index]} />
+        </Box>
+        <Box component="ul" sx={{ listStyle: 'none', display: { xs: 'none', md: 'block' } }}>
+          {people.map((person, i) => (
+            <li key={person.id}>
+              <Box
+                component="button"
+                type="button"
+                aria-pressed={i === index}
+                onClick={() => setIndex(i)}
+                sx={{
+                  ...plainButton,
+                  width: '100%',
+                  py: 0.6,
+                  pl: 2,
+                  borderLeft: `2px solid ${i === index ? space.ember : space.line}`,
+                  fontWeight: i === index ? 700 : 500,
+                  color: i === index ? space.text : space.textSoft,
+                  '&:hover': { color: space.ember },
+                }}
+              >
+                {person.recommenderName}
+              </Box>
+            </li>
+          ))}
+        </Box>
+      </Box>
+
+      <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 3, mt: 6 }}>
+        <Typography sx={{ fontSize: '1.2rem', fontWeight: 600, color: space.text }}>{cta.text}</Typography>
+        <ExternalEnergyLink href={cta.linkUrl}>{cta.linkText}</ExternalEnergyLink>
+      </Box>
     </Box>
   );
 };

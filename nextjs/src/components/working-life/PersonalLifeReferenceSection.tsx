@@ -1,174 +1,53 @@
 'use client';
 
-import Link from 'next/link';
-import { Box, Typography, Button, Card, CardContent, Grid } from '@mui/material';
-import { ArrowForward, FamilyRestroom, DirectionsRun, Flight, Hiking } from '@mui/icons-material';
-import { motion } from 'framer-motion';
-import { SectionTitle } from '@/components/common';
-import { personalHighlights } from '../../data/interestsData';
+import Image from 'next/image';
+import { Box, Typography } from '@mui/material';
+import { EnergyLink, SectionTitle } from '@/components/common';
+import { personalHighlights } from '@/data/interestsData';
+import { chamfer, space } from '@/theme/space';
 import { personalLifeReferenceSectionContent } from './content';
 
-const highlightIcons = [
-  <FamilyRestroom key="family" sx={{ fontSize: 28 }} />,
-  <DirectionsRun key="sports" sx={{ fontSize: 28 }} />,
-  <Flight key="adventures" sx={{ fontSize: 28 }} />,
-  <Hiking key="hobbies" sx={{ fontSize: 28 }} />,
+/** In the order of the highlights. */
+const photos = [
+  { src: '/personal-life/interest-family.jpg', alt: 'Benjamin with his partner and their son as a toddler', position: '50% 30%' },
+  { src: '/personal-life/interest-winter-swimming.webp', alt: 'Benjamin in a wetsuit and a yellow duck cap at the lake', position: '50% 20%' },
+  { src: '/personal-life/interest-diving.webp', alt: 'Sea turtle at a coral reef, with divers behind it', position: '35% 50%' },
+  { src: '/personal-life/interest-3d-design.webp', alt: '3D rendering of a green glass pyramid above water', position: '0% 50%' },
 ];
 
-interface PersonalLifeReferenceSectionProps {
-  id?: string;
-}
-
-const PersonalLifeReferenceSection = ({ id = 'personal-life-reference' }: PersonalLifeReferenceSectionProps) => {
-  const highlights = personalHighlights.map((highlight, index) => ({
-    ...highlight,
-    icon: highlightIcons[index],
-  }));
-
-  return (
+const PersonalLifeReferenceSection = ({ id = 'personal-life-reference' }: { id?: string }) => (
+  <Box component="section" id={id}>
+    <SectionTitle id={id} title={personalLifeReferenceSectionContent.title} sx={{ mb: 2 }} />
+    <Typography sx={{ color: space.textSoft, fontSize: '1.05rem', lineHeight: 1.7, maxWidth: '66ch', mb: 4 }}>
+      {personalLifeReferenceSectionContent.subtitle}
+    </Typography>
     <Box
-      sx={{
-        py: 8,
-        background:
-          'linear-gradient(180deg, rgba(137, 102, 93, 0.05) 0%, rgba(137, 102, 93, 0.15) 100%)',
-        borderRadius: 4,
-        mt: 6,
-      }}
+      component="ul"
+      sx={{ listStyle: 'none', display: 'grid', gridTemplateColumns: { xs: '1fr 1fr', md: 'repeat(4, 1fr)' }, columnGap: { xs: 2, md: 3 }, rowGap: 4, mb: 5 }}
     >
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-      >
-        <SectionTitle
-          id={id}
-          title={personalLifeReferenceSectionContent.title}
-          variant="h3"
-          centered
-          sx={{ mb: 2 }}
-        />
-        <Typography
-          variant="h6"
-          sx={{
-            color: 'text.secondary',
-            mb: 4,
-            textAlign: 'center',
-            maxWidth: 700,
-            mx: 'auto',
-            px: 2,
-          }}
-        >
-          {personalLifeReferenceSectionContent.subtitle}
-        </Typography>
-
-        <Grid container spacing={3} sx={{ mb: 4, px: 2 }}>
-          {highlights.map((highlight, index) => (
-            <Grid size={{ xs: 12, sm: 6, md: 3 }} key={index}>
-              <motion.div
-                style={{ height: '100%' }}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                whileHover={{ scale: 1.05 }}
-              >
-                <Card
-                  sx={{
-                    height: '100%',
-                    background: `linear-gradient(135deg, ${highlight.color}15 0%, ${highlight.color}05 100%)`,
-                    border: `2px solid ${highlight.color}30`,
-                    transition: 'all 0.3s ease',
-                    '&:hover': {
-                      boxShadow: `0 8px 24px ${highlight.color}40`,
-                      borderColor: highlight.color,
-                    },
-                  }}
-                >
-                  <CardContent
-                    sx={{
-                      textAlign: 'center',
-                      p: 3,
-                    }}
-                  >
-                    <Box
-                      sx={{
-                        display: 'inline-flex',
-                        p: 2,
-                        borderRadius: '50%',
-                        backgroundColor: `${highlight.color}20`,
-                        color: highlight.color,
-                        mb: 2,
-                      }}
-                    >
-                      {highlight.icon}
-                    </Box>
-                    <Typography
-                      variant="h6"
-                      sx={{
-                        fontWeight: 600,
-                        mb: 1,
-                        fontSize: '1rem',
-                      }}
-                    >
-                      {highlight.title}
-                    </Typography>
-                    <Typography
-                      variant="body2"
-                      sx={{
-                        color: 'text.secondary',
-                        fontSize: '0.875rem',
-                      }}
-                    >
-                      {highlight.description}
-                    </Typography>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            </Grid>
-          ))}
-        </Grid>
-
-        <Box sx={{ textAlign: 'center' }}>
-          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-            <Button
-              component={Link}
-              href="/personal-life"
-              variant="outlined"
-              size="large"
-              endIcon={<ArrowForward />}
-              sx={{
-                px: 4,
-                py: 1.5,
-                fontSize: '1.1rem',
-                borderWidth: 2,
-                borderColor: 'primary.main',
-                color: 'primary.main',
-                '&:hover': {
-                  borderWidth: 2,
-                  backgroundColor: 'rgba(137, 102, 93, 0.1)',
-                  borderColor: 'primary.main',
-                  boxShadow: '0 4px 12px rgba(137, 102, 93, 0.3)',
-                },
-              }}
-            >
-              {personalLifeReferenceSectionContent.buttonText}
-            </Button>
-          </motion.div>
-          <Typography
-            variant="body2"
-            sx={{
-              mt: 2,
-              color: 'text.secondary',
-              fontStyle: 'italic',
-            }}
-          >
-            {personalLifeReferenceSectionContent.tagline}
+      {personalHighlights.map((highlight, index) => (
+        <li key={highlight.title}>
+          <Box sx={{ position: 'relative', aspectRatio: '4 / 5', clipPath: chamfer(18) }}>
+            <Image
+              src={photos[index].src}
+              alt={photos[index].alt}
+              fill
+              sizes="(max-width: 899px) 50vw, 280px"
+              style={{ objectFit: 'cover', objectPosition: photos[index].position }}
+            />
+          </Box>
+          <Typography sx={{ mt: 1.5, fontWeight: 700, fontSize: '1.1rem', color: space.text }}>{highlight.title}</Typography>
+          <Typography variant="body2" sx={{ color: space.textSoft, lineHeight: 1.45 }}>
+            {highlight.description}
           </Typography>
-        </Box>
-      </motion.div>
+        </li>
+      ))}
     </Box>
-  );
-};
+    <EnergyLink href="/personal-life">{personalLifeReferenceSectionContent.buttonText}</EnergyLink>
+    <Typography variant="body2" sx={{ mt: 2, color: space.textSoft }}>
+      {personalLifeReferenceSectionContent.tagline}
+    </Typography>
+  </Box>
+);
 
 export default PersonalLifeReferenceSection;

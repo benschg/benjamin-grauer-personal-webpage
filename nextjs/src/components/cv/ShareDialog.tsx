@@ -114,18 +114,12 @@ const ShareDialog = ({ open, onClose, currentUrl, cvVersionId, settings }: Share
         onClose={onClose}
         maxWidth="sm"
         fullWidth
-        PaperProps={{
-          sx: {
-            bgcolor: '#343a40',
-            color: 'white',
-          },
-        }}
       >
         <DialogTitle sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <Typography sx={{ fontFamily: 'Orbitron', letterSpacing: '0.05em' }}>
             Share CV
           </Typography>
-          <IconButton onClick={onClose} sx={{ color: 'rgba(255,255,255,0.7)' }}>
+          <IconButton onClick={onClose} sx={{ color: 'text.secondary' }}>
             <CloseIcon />
           </IconButton>
         </DialogTitle>
@@ -137,18 +131,11 @@ const ShareDialog = ({ open, onClose, currentUrl, cvVersionId, settings }: Share
               readOnly: true,
               endAdornment: (
                 <InputAdornment position="end">
-                  <IconButton onClick={() => handleCopy(currentUrl)} sx={{ color: 'white' }}>
+                  <IconButton onClick={() => handleCopy(currentUrl)}>
                     <ContentCopyIcon />
                   </IconButton>
                 </InputAdornment>
               ),
-              sx: {
-                color: 'white',
-                bgcolor: 'rgba(255,255,255,0.1)',
-                '& .MuiOutlinedInput-notchedOutline': {
-                  borderColor: 'rgba(255,255,255,0.2)',
-                },
-              },
             }}
           />
 
@@ -157,11 +144,6 @@ const ShareDialog = ({ open, onClose, currentUrl, cvVersionId, settings }: Share
               variant="outlined"
               startIcon={<LinkedInIcon />}
               onClick={handleShareLinkedIn}
-              sx={{
-                color: 'white',
-                borderColor: 'rgba(255,255,255,0.3)',
-                '&:hover': { borderColor: '#0A66C2', bgcolor: 'rgba(10,102,194,0.1)' },
-              }}
             >
               LinkedIn
             </Button>
@@ -169,11 +151,6 @@ const ShareDialog = ({ open, onClose, currentUrl, cvVersionId, settings }: Share
               variant="outlined"
               startIcon={<Box component="span" sx={{ fontSize: '1.2rem' }}>𝕏</Box>}
               onClick={handleShareTwitter}
-              sx={{
-                color: 'white',
-                borderColor: 'rgba(255,255,255,0.3)',
-                '&:hover': { borderColor: 'white', bgcolor: 'rgba(255,255,255,0.1)' },
-              }}
             >
               Twitter
             </Button>
@@ -181,11 +158,6 @@ const ShareDialog = ({ open, onClose, currentUrl, cvVersionId, settings }: Share
               variant="outlined"
               startIcon={<EmailIcon />}
               onClick={handleShareEmail}
-              sx={{
-                color: 'white',
-                borderColor: 'rgba(255,255,255,0.3)',
-                '&:hover': { borderColor: '#89665d', bgcolor: 'rgba(137,102,93,0.1)' },
-              }}
             >
               Email
             </Button>
@@ -213,24 +185,18 @@ const ShareDialog = ({ open, onClose, currentUrl, cvVersionId, settings }: Share
       onClose={onClose}
       maxWidth="sm"
       fullWidth
-      PaperProps={{
-        sx: {
-          bgcolor: '#343a40',
-          color: 'white',
-        },
-      }}
     >
       <DialogTitle sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <Typography sx={{ fontFamily: 'Orbitron', letterSpacing: '0.05em' }}>
           Share CV
         </Typography>
-        <IconButton onClick={onClose} sx={{ color: 'rgba(255,255,255,0.7)' }}>
+        <IconButton onClick={onClose} sx={{ color: 'text.secondary' }}>
           <CloseIcon />
         </IconButton>
       </DialogTitle>
       <DialogContent sx={{ pb: 3 }}>
         {/* Short URL Section */}
-        <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.7)', mb: 1 }}>
+        <Typography variant="body2" sx={{ color: 'text.secondary', mb: 1 }}>
           Shareable Short Link
         </Typography>
         <TextField
@@ -241,25 +207,17 @@ const ShareDialog = ({ open, onClose, currentUrl, cvVersionId, settings }: Share
             endAdornment: (
               <InputAdornment position="end">
                 {isLoading ? (
-                  <CircularProgress size={20} sx={{ color: 'white' }} />
+                  <CircularProgress size={20} color="inherit" />
                 ) : (
                   <IconButton
                     onClick={() => handleCopy(shortUrl || currentUrl)}
-                    sx={{ color: 'white' }}
                   >
                     <ContentCopyIcon />
                   </IconButton>
                 )}
               </InputAdornment>
             ),
-            sx: {
-              color: 'white',
-              bgcolor: 'rgba(255,255,255,0.1)',
-              fontFamily: 'monospace',
-              '& .MuiOutlinedInput-notchedOutline': {
-                borderColor: 'rgba(255,255,255,0.2)',
-              },
-            },
+            sx: { fontFamily: 'monospace' },
           }}
         />
 
@@ -275,11 +233,6 @@ const ShareDialog = ({ open, onClose, currentUrl, cvVersionId, settings }: Share
             variant="outlined"
             startIcon={<LinkedInIcon />}
             onClick={handleShareLinkedIn}
-            sx={{
-              color: 'white',
-              borderColor: 'rgba(255,255,255,0.3)',
-              '&:hover': { borderColor: '#0A66C2', bgcolor: 'rgba(10,102,194,0.1)' },
-            }}
           >
             LinkedIn
           </Button>
@@ -287,11 +240,6 @@ const ShareDialog = ({ open, onClose, currentUrl, cvVersionId, settings }: Share
             variant="outlined"
             startIcon={<Box component="span" sx={{ fontSize: '1.2rem' }}>𝕏</Box>}
             onClick={handleShareTwitter}
-            sx={{
-              color: 'white',
-              borderColor: 'rgba(255,255,255,0.3)',
-              '&:hover': { borderColor: 'white', bgcolor: 'rgba(255,255,255,0.1)' },
-            }}
           >
             Twitter
           </Button>
@@ -299,11 +247,6 @@ const ShareDialog = ({ open, onClose, currentUrl, cvVersionId, settings }: Share
             variant="outlined"
             startIcon={<EmailIcon />}
             onClick={handleShareEmail}
-            sx={{
-              color: 'white',
-              borderColor: 'rgba(255,255,255,0.3)',
-              '&:hover': { borderColor: '#89665d', bgcolor: 'rgba(137,102,93,0.1)' },
-            }}
           >
             Email
           </Button>

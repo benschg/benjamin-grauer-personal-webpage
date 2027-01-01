@@ -120,9 +120,9 @@ const CVToolbar = ({
   };
 
   const getPrivacyColor = () => {
-    if (privacyLevel === "none") return "rgba(255,255,255,0.4)";
-    if (privacyLevel === "personal") return "white";
-    return "#89665d"; // accent color for full
+    if (privacyLevel === "none") return "text.disabled";
+    if (privacyLevel === "personal") return "text.primary";
+    return "primary.main"; // accent color for full
   };
   const { user, isAdmin, signIn, signOut } = useAuth();
   const { isEditing, activeContent } = useCVVersion();
@@ -241,7 +241,7 @@ const CVToolbar = ({
           startIcon={<ArrowBackIcon />}
           onClick={handleBack}
           sx={{
-            color: "white",
+            color: "text.primary",
             minWidth: "auto",
             "& .MuiButton-startIcon": {
               margin: { xs: 0, sm: "0 8px 0 -4px" },
@@ -270,19 +270,9 @@ const CVToolbar = ({
               sx={{
                 mb: 0.5,
                 "& .MuiToggleButton-root": {
-                  color: "rgba(255,255,255,0.6)",
-                  borderColor: "rgba(255,255,255,0.2)",
                   py: 0.5,
                   px: { xs: 1, sm: 2 },
                   fontSize: { xs: "0.7rem", sm: "0.8rem" },
-                  "&.Mui-selected": {
-                    color: "white",
-                    bgcolor: "rgba(137, 102, 93, 0.4)",
-                    borderColor: "#89665d",
-                  },
-                  "&:hover": {
-                    bgcolor: "rgba(137, 102, 93, 0.2)",
-                  },
                 },
               }}
             >
@@ -338,7 +328,6 @@ const CVToolbar = ({
           <Tooltip title="Share CV">
             <IconButton
               onClick={() => setShareDialogOpen(true)}
-              sx={{ color: "white" }}
             >
               <ShareIcon />
             </IconButton>
@@ -349,7 +338,7 @@ const CVToolbar = ({
             <Tooltip title="Admin Dashboard">
               <IconButton
                 onClick={() => router.push("/admin")}
-                sx={{ color: "#89665d" }}
+                color="primary"
               >
                 <AdminPanelSettingsIcon />
               </IconButton>
@@ -359,13 +348,13 @@ const CVToolbar = ({
           {/* Auth button */}
           {user ? (
             <Tooltip title={`Sign out (${user.email})`}>
-              <IconButton onClick={signOut} sx={{ color: "white" }}>
+              <IconButton onClick={signOut}>
                 <LogoutIcon />
               </IconButton>
             </Tooltip>
           ) : (
             <Tooltip title="Sign In">
-              <IconButton onClick={signIn} sx={{ color: "#666" }}>
+              <IconButton onClick={signIn} sx={{ color: "text.disabled" }}>
                 <LoginIcon />
               </IconButton>
             </Tooltip>
@@ -403,7 +392,7 @@ const CVToolbar = ({
         >
           <IconButton
             onClick={togglePhoto}
-            sx={{ color: showPhoto ? "white" : "rgba(255,255,255,0.4)" }}
+            sx={{ color: showPhoto ? "text.primary" : "text.disabled" }}
           >
             {showPhoto ? <PersonIcon /> : <PersonOffIcon />}
           </IconButton>
@@ -418,7 +407,7 @@ const CVToolbar = ({
         >
           <IconButton
             onClick={toggleExperience}
-            sx={{ color: showExperience ? "white" : "rgba(255,255,255,0.4)" }}
+            sx={{ color: showExperience ? "text.primary" : "text.disabled" }}
           >
             {showExperience ? <WorkHistoryIcon /> : <WorkOffIcon />}
           </IconButton>
@@ -433,7 +422,7 @@ const CVToolbar = ({
         >
           <IconButton
             onClick={toggleAttachments}
-            sx={{ color: showAttachments ? "white" : "rgba(255,255,255,0.4)" }}
+            sx={{ color: showAttachments ? "text.primary" : "text.disabled" }}
           >
             {showAttachments ? <AttachFileIcon /> : <AttachFileOffIcon />}
           </IconButton>
@@ -442,7 +431,7 @@ const CVToolbar = ({
           sx={{
             width: "24px",
             height: "1px",
-            backgroundColor: "rgba(255, 255, 255, 0.3)",
+            backgroundColor: "divider",
             my: 0.5,
           }}
         />
@@ -452,7 +441,7 @@ const CVToolbar = ({
           }
           placement="left"
         >
-          <IconButton onClick={toggleTheme} sx={{ color: "white" }}>
+          <IconButton onClick={toggleTheme}>
             {theme === "dark" ? <LightModeIcon /> : <DarkModeIcon />}
           </IconButton>
         </Tooltip>
@@ -463,7 +452,7 @@ const CVToolbar = ({
         className="cv-bottom-zoom-bar cv-no-print"
         sx={{ display: { xs: "none", md: "flex" } }}
       >
-        <IconButton onClick={zoomOut} size="small" sx={{ color: "white" }}>
+        <IconButton onClick={zoomOut} size="small">
           <RemoveIcon fontSize="small" />
         </IconButton>
         <Tooltip title={zoom === 0 ? "Auto" : "Reset to Auto"} placement="top">
@@ -471,7 +460,7 @@ const CVToolbar = ({
             onClick={resetZoom}
             size="small"
             sx={{
-              color: zoom === 0 ? "rgba(255,255,255,0.5)" : "white",
+              color: zoom === 0 ? "text.secondary" : "text.primary",
               minWidth: "50px",
               fontSize: "0.75rem",
               padding: "2px 8px",
@@ -480,7 +469,7 @@ const CVToolbar = ({
             {zoom === 0 ? "Auto" : `${Math.round(zoom * 100)}%`}
           </Button>
         </Tooltip>
-        <IconButton onClick={zoomIn} size="small" sx={{ color: "white" }}>
+        <IconButton onClick={zoomIn} size="small">
           <AddIcon fontSize="small" />
         </IconButton>
       </Box>
@@ -494,7 +483,7 @@ const CVToolbar = ({
             position: "fixed",
             bottom: "20px",
             right: "20px",
-            zIndex: 9999,
+            zIndex: "fab",
             gap: 1.5,
           }}
         >
@@ -506,11 +495,6 @@ const CVToolbar = ({
                   <Fab
                     size="medium"
                     onClick={handleCopySubject}
-                    sx={{
-                      bgcolor: "#343a40",
-                      color: "white",
-                      "&:hover": { bgcolor: "#4a5058" },
-                    }}
                   >
                     <SubjectIcon />
                   </Fab>
@@ -519,11 +503,6 @@ const CVToolbar = ({
                   <Fab
                     size="medium"
                     onClick={handleCopyBody}
-                    sx={{
-                      bgcolor: "#343a40",
-                      color: "white",
-                      "&:hover": { bgcolor: "#4a5058" },
-                    }}
                   >
                     <ArticleIcon />
                   </Fab>
@@ -537,9 +516,6 @@ const CVToolbar = ({
               onClick={handleExportClick}
               disabled={isDownloading}
               sx={{
-                bgcolor: "#89665d",
-                "&:hover": { bgcolor: "#6d524a" },
-                "&.Mui-disabled": { bgcolor: "rgba(137, 102, 93, 0.5)" },
                 gap: 1,
               }}
             >
@@ -562,7 +538,7 @@ const CVToolbar = ({
           position: "fixed",
           bottom: "20px",
           right: "20px",
-          zIndex: 9999,
+          zIndex: "fab",
           gap: 1,
           alignItems: "flex-end",
         }}
@@ -574,16 +550,16 @@ const CVToolbar = ({
             alignItems: "center",
             gap: 0.25,
             padding: "0.25rem 0.5rem",
-            backgroundColor: "rgba(52, 58, 64, 0.9)",
-            border: "1px solid rgba(137, 102, 93, 0.5)",
-            borderRadius: "20px",
+            backgroundColor: "background.paper",
+            border: 1,
+            borderColor: "divider",
             boxShadow: "0 2px 10px rgba(0, 0, 0, 0.3)",
           }}
         >
           <IconButton
             onClick={zoomOut}
             size="small"
-            sx={{ color: "white", p: 0.5 }}
+            sx={{ p: 0.5 }}
           >
             <RemoveIcon fontSize="small" />
           </IconButton>
@@ -595,7 +571,7 @@ const CVToolbar = ({
               onClick={resetZoom}
               size="small"
               sx={{
-                color: zoom === 0 ? "rgba(255,255,255,0.5)" : "white",
+                color: zoom === 0 ? "text.secondary" : "text.primary",
                 minWidth: "40px",
                 fontSize: "0.7rem",
                 padding: "2px 4px",
@@ -607,7 +583,7 @@ const CVToolbar = ({
           <IconButton
             onClick={zoomIn}
             size="small"
-            sx={{ color: "white", p: 0.5 }}
+            sx={{ p: 0.5 }}
           >
             <AddIcon fontSize="small" />
           </IconButton>
@@ -630,11 +606,6 @@ const CVToolbar = ({
                     <Fab
                       size="small"
                       onClick={handleCopySubject}
-                      sx={{
-                        bgcolor: "#343a40",
-                        color: "white",
-                        "&:hover": { bgcolor: "#4a5058" },
-                      }}
                     >
                       <SubjectIcon fontSize="small" />
                     </Fab>
@@ -643,11 +614,6 @@ const CVToolbar = ({
                     <Fab
                       size="small"
                       onClick={handleCopyBody}
-                      sx={{
-                        bgcolor: "#343a40",
-                        color: "white",
-                        "&:hover": { bgcolor: "#4a5058" },
-                      }}
                     >
                       <ArticleIcon fontSize="small" />
                     </Fab>
@@ -661,10 +627,6 @@ const CVToolbar = ({
                 onClick={handleExportClick}
                 disabled={isDownloading}
                 sx={{
-                  bgcolor: "#89665d",
-                  color: "white",
-                  "&:hover": { bgcolor: "#6d524a" },
-                  "&.Mui-disabled": { bgcolor: "rgba(137, 102, 93, 0.5)" },
                   gap: 0.5,
                   fontSize: "0.8rem",
                 }}
@@ -686,14 +648,6 @@ const CVToolbar = ({
           onClose={handleSpeedDialClose}
           onOpen={handleSpeedDialOpen}
           open={speedDialOpen}
-          sx={{
-            "& .MuiSpeedDial-fab": {
-              bgcolor: "#343a40",
-              "&:hover": {
-                bgcolor: "#89665d",
-              },
-            },
-          }}
         >
           {/* Private Info Toggle - only show when logged in */}
           {canShowPrivateInfo && (

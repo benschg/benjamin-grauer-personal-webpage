@@ -1,83 +1,80 @@
 'use client';
 
-import Link from 'next/link';
-import { Box, Typography, Grid, Button } from '@mui/material';
-import { ArrowForward } from '@mui/icons-material';
-import { motion } from 'framer-motion';
-import { SectionTitle } from '@/components/common';
-import DocumentCard from './DocumentCard';
+import { Box, Container, Typography } from '@mui/material';
+import { Download } from '@mui/icons-material';
+import { EnergyLink } from '@/components/common';
+import { space } from '@/theme/space';
 import { documents, documentsSectionContent } from './content';
+import { visuallyHidden } from '../common/styles';
 
-interface DocumentsSectionProps {
-  id?: string;
-}
-
-const DocumentsSection = ({ id = 'documents' }: DocumentsSectionProps) => {
+/** The shelf below the hero: what recruiters come for, without having to look for it. */
+const DocumentsSection = ({ id = 'documents' }: { id?: string }) => {
   return (
-    <Box sx={{ mb: 4 }}>
-      <SectionTitle id={id} title={documentsSectionContent.title} sx={{ mb: 3 }} />
-      <Grid container spacing={3}>
-        {documents.map((doc, index) => (
-          <Grid size={{ xs: 12, md: 4 }} key={index}>
-            <DocumentCard document={doc} />
-          </Grid>
-        ))}
-      </Grid>
-
-      <Box
+    <Box
+      component="section"
+      id={id}
+      aria-labelledby={`${id}-title`}
+      sx={{
+        position: 'relative',
+        backgroundColor: space.hull,
+        borderTop: `1px solid ${space.line}`,
+        borderBottom: `1px solid ${space.line}`,
+      }}
+    >
+      <Typography id={`${id}-title`} component="h2" sx={visuallyHidden}>
+        {documentsSectionContent.title}
+      </Typography>
+      <Container
+        maxWidth="lg"
         sx={{
-          mt: 4,
-          p: 3,
-          borderRadius: 2,
-          backgroundColor: 'rgba(255, 255, 255, 0.15)',
-          backdropFilter: 'blur(4px)',
-          border: '1px solid rgba(255, 255, 255, 0.2)',
-          display: 'flex',
-          flexDirection: { xs: 'column', sm: 'row' },
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 2,
+          display: 'grid',
+          gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(3, 1fr) 1.15fr' },
+          columnGap: 4,
+          alignItems: 'start',
+          alignContent: 'center',
+          minHeight: { md: 155 },
+          py: { xs: 1, md: 0 },
         }}
       >
-        <Box>
-          <Typography
-            variant="h6"
+        {documents.map((doc) => (
+          <Box
+            key={doc.title}
+            component="a"
+            href={doc.downloadUrl}
+            download={doc.downloadAs}
             sx={{
-              fontWeight: 600,
-              mb: 0.5,
+              display: 'flex',
+              gap: 1.5,
+              py: 2,
+              '& svg': { color: space.ember, mt: '2px', transition: 'transform 0.25s ease' },
+              '&:hover svg': { transform: 'translateY(4px)' },
+              '&:hover .title': { color: space.ember },
+              '&:focus-visible': { outline: `2px solid ${space.ember}` },
+              '@media (prefers-reduced-motion: reduce)': { '& svg': { transition: 'none' } },
             }}
           >
-            {documentsSectionContent.customizeTitle}
-          </Typography>
-          <Typography
-            variant="body2"
-            sx={{
-              color: 'text.secondary',
-            }}
-          >
+            <Download aria-hidden />
+            <Box>
+              <Typography className="title" sx={{ fontWeight: 700, transition: 'color 0.2s ease' }}>
+                {doc.title}{' '}
+                <Box component="span" sx={{ fontWeight: 500, color: space.textSoft }}>
+                  ({doc.fileType})
+                </Box>
+              </Typography>
+              <Typography variant="body2" sx={{ color: space.textSoft, lineHeight: 1.4 }}>
+                {doc.description}
+              </Typography>
+            </Box>
+          </Box>
+        ))}
+        <Box sx={{ py: 2 }}>
+          <Typography sx={{ fontWeight: 700 }}>{documentsSectionContent.customizeTitle}</Typography>
+          <Typography variant="body2" sx={{ color: space.textSoft, lineHeight: 1.4, mb: 1.5 }}>
             {documentsSectionContent.customizeDescription}
           </Typography>
+          <EnergyLink href="/working-life/cv?theme=light">{documentsSectionContent.customizeButton}</EnergyLink>
         </Box>
-        <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
-          <Button
-            component={Link}
-            href="/working-life/cv?theme=light"
-            variant="contained"
-            endIcon={<ArrowForward />}
-            sx={{
-              whiteSpace: 'nowrap',
-              px: 3,
-              background: 'linear-gradient(135deg, #89665d 0%, #bf9b93 100%)',
-              '&:hover': {
-                background: 'linear-gradient(135deg, #a07a6f 0%, #d4afa6 100%)',
-                boxShadow: '0 6px 20px rgba(137, 102, 93, 0.4)',
-              },
-            }}
-          >
-            {documentsSectionContent.customizeButton}
-          </Button>
-        </motion.div>
-      </Box>
+      </Container>
     </Box>
   );
 };

@@ -1,130 +1,122 @@
 'use client';
 
-import React from 'react';
-import { Box, Typography, Grid, Card, CardContent, CardMedia, Paper } from '@mui/material';
-import { interests } from '@/data/interestsData';
+import Image from 'next/image';
+import { Box, Typography } from '@mui/material';
+import { SectionTitle } from '@/components/common';
+import { interests, type Interest } from '@/data/interestsData';
+import { chamfer, space } from '@/theme/space';
+import CubePicture from '../home/cubes/CubePicture';
 
-const InterestsGrid = () => {
-  return (
-    <Box sx={{ mb: 6 }}>
-      <Typography
-        variant="h2"
-        sx={{
-          fontSize: { xs: '1.5rem', md: '2rem' },
-          fontWeight: 700,
-          mb: 1,
-          color: 'text.primary',
-        }}
-      >
-        My Interests
-      </Typography>
+/** The landscape pictures and the last two get two columns, which fills every row. */
+const WIDE = new Set(['triathlon', 'diving', 'cooking', 'hiking']);
 
-      <Typography
-        variant="body1"
-        sx={{
-          color: 'text.secondary',
-          mb: 4,
-          fontSize: '1.1rem',
-          fontStyle: 'italic',
-        }}
-      >
-        &quot;Naturally there is much more about me than sports&quot;
-      </Typography>
+const [family, ...others] = interests;
 
-      <Grid container spacing={3}>
-        {interests.map((interest) => (
-          <Grid key={interest.id} size={{ xs: 12, sm: 6, md: 4 }}>
-            <Card
+const InterestTitle = ({ interest: { icon: Icon, title }, large = false }: { interest: Interest; large?: boolean }) => (
+  <Typography
+    variant="h3"
+    sx={{
+      display: 'flex',
+      alignItems: 'flex-start',
+      gap: 1.25,
+      fontSize: large ? { xs: '1.5rem', md: '2rem' } : 'min(1.05rem, 4.4vw)',
+      lineHeight: 1.3,
+      letterSpacing: '0.03em',
+      color: space.text,
+      '& svg': { color: space.ember, fontSize: '1.3em' },
+    }}
+  >
+    <Icon />
+    {title}
+  </Typography>
+);
+
+const Quote = ({ children }: { children: string }) => (
+  <Typography sx={{ mt: 1.5, fontWeight: 600, fontStyle: 'italic', color: space.ember }}>&quot;{children}&quot;</Typography>
+);
+
+const InterestsGrid = ({ id = 'interests' }: { id?: string }) => (
+  <Box component="section" id={id}>
+    <SectionTitle id={id} title="My Interests" sx={{ mb: 2 }} />
+    <Typography sx={{ color: space.textSoft, fontSize: '1.05rem', lineHeight: 1.7, fontStyle: 'italic', mb: { xs: 4, md: 5 } }}>
+      &quot;Naturally there is much more about me than sports&quot;
+    </Typography>
+
+    <Box
+      component="article"
+      sx={{
+        display: 'grid',
+        gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: '7fr 5fr' },
+        columnGap: 7,
+        rowGap: 3,
+        alignItems: 'center',
+        mb: { xs: 7, md: 9 },
+      }}
+    >
+      <Box sx={{ height: { xs: 'min(92vw, 420px)', md: 500 }, clipPath: chamfer(22) }}>
+        <CubePicture
+          src={family.image}
+          alt={family.imageAlt}
+          sizes="(max-width: 899px) 100vw, 660px"
+          focus={[0.5, 0.12]}
+        />
+      </Box>
+      <div>
+        <InterestTitle interest={family} large />
+        <Typography
+          sx={{
+            mt: 2,
+            fontSize: { xs: '1.2rem', md: '1.35rem' },
+            fontWeight: 600,
+            lineHeight: 1.5,
+            color: space.textSoft,
+            textWrap: 'pretty',
+          }}
+        >
+          {family.description}
+        </Typography>
+        {family.quote && <Quote>{family.quote}</Quote>}
+      </div>
+    </Box>
+
+    <Box
+      sx={{
+        display: 'grid',
+        gridTemplateColumns: { xs: 'repeat(2, minmax(0, 1fr))', md: 'repeat(4, minmax(0, 1fr))' },
+        columnGap: { xs: 2, md: 3 },
+        rowGap: { xs: 4, md: 6 },
+      }}
+    >
+      {others.map((interest) => {
+        const wide = WIDE.has(interest.id);
+        return (
+          <Box component="article" key={interest.id} sx={{ gridColumn: { md: wide ? 'span 2' : 'auto' } }}>
+            <Box
               sx={{
-                height: '100%',
-                display: 'flex',
-                flexDirection: 'column',
-                transition: 'all 0.3s ease-in-out',
-                '&:hover': {
-                  transform: 'translateY(-4px)',
-                  boxShadow: (theme) => theme.shadows[8],
-                },
+                position: 'relative',
+                height: { xs: '46vw', sm: 300, md: 310 },
+                mb: 2,
+                clipPath: chamfer(18),
+                '& img': { objectFit: 'cover', objectPosition: interest.imagePosition },
               }}
             >
-              <CardMedia
-                component="img"
-                sx={{
-                  height: 200,
-                  objectFit: 'cover',
-                  backgroundColor: '#f5f5f5',
-                }}
-                image={interest.image}
-                alt={interest.title}
-                onError={(e) => {
-                  const target = e.target as HTMLImageElement;
-                  target.style.display = 'none';
-                }}
+              <Image
+                src={interest.image}
+                alt={interest.imageAlt}
+                fill
+                sizes={`(max-width: 899px) 50vw, ${wide ? 570 : 280}px`}
               />
-
-              <CardContent sx={{ flexGrow: 1, p: 2 }}>
-                <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
-                  <Box
-                    sx={{
-                      mr: 2,
-                      color: 'primary.main',
-                      display: 'flex',
-                      alignItems: 'center',
-                    }}
-                  >
-                    {React.createElement(interest.icon)}
-                  </Box>
-                  <Typography
-                    variant="h6"
-                    sx={{
-                      fontWeight: 700,
-                      fontSize: '1.1rem',
-                      color: 'text.primary',
-                    }}
-                  >
-                    {interest.title}
-                  </Typography>
-                </Box>
-
-                <Typography
-                  variant="body2"
-                  sx={{
-                    color: 'text.secondary',
-                    lineHeight: 1.6,
-                  }}
-                >
-                  {interest.description}
-                </Typography>
-
-                {interest.quote && (
-                  <Paper
-                    elevation={0}
-                    sx={{
-                      mt: 2,
-                      p: 2,
-                      backgroundColor: 'primary.light',
-                      borderLeft: 4,
-                      borderColor: 'primary.main',
-                    }}
-                  >
-                    <Typography
-                      variant="body2"
-                      sx={{
-                        fontStyle: 'italic',
-                        color: 'primary.dark',
-                        fontWeight: 500,
-                      }}
-                    >
-                      &quot;{interest.quote}&quot;
-                    </Typography>
-                  </Paper>
-                )}
-              </CardContent>
-            </Card>
-          </Grid>
-        ))}
-      </Grid>
+            </Box>
+            <InterestTitle interest={interest} />
+            <Typography sx={{ mt: 1, maxWidth: '46ch', fontSize: '0.95rem', lineHeight: 1.55, color: space.textSoft }}>
+              {interest.description}
+            </Typography>
+            {interest.quote && <Quote>{interest.quote}</Quote>}
+          </Box>
+        );
+      })}
     </Box>
-  );
-};
+  </Box>
+);
 
 export default InterestsGrid;

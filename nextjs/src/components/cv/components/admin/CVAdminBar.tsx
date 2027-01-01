@@ -20,7 +20,7 @@ const compactButtonSx = {
 
 // Shared styles for admin icon buttons
 const adminIconButtonSx = {
-  color: '#89665d',
+  color: 'primary.main',
   p: 0.5,
   flexShrink: 0,
 };
@@ -133,7 +133,7 @@ const CVAdminBar = ({ onCustomizationOpen, onLlmInputDataOpen }: CVAdminBarProps
         alignItems: 'center',
         gap: 1,
         py: 0.25,
-        bgcolor: 'rgba(26, 29, 32, 0.95)',
+        bgcolor: 'background.default',
       }}
     >
       <Box
@@ -152,7 +152,7 @@ const CVAdminBar = ({ onCustomizationOpen, onLlmInputDataOpen }: CVAdminBarProps
             <IconButton
               size="small"
               onClick={onLlmInputDataOpen}
-              sx={{ ...adminIconButtonSx, color: 'rgba(137, 102, 93, 0.7)' }}
+              sx={{ ...adminIconButtonSx, color: 'text.secondary' }}
             >
               <InfoOutlinedIcon fontSize="small" />
             </IconButton>
